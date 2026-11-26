@@ -9,6 +9,7 @@ import { useNavigate, useParams } from "react-router";
 import { errorMessageHandler } from "../../utils/errorUtil";
 import usePageTitle from "../../hooks/usePageTitle";
 import { toast } from "react-toastify";
+import theme from "../Theme.module.css";
 
 const currentYear = new Date().getFullYear();
 
@@ -45,7 +46,7 @@ function isValidUrl(url: string): boolean {
 export default function CreateEditMovie() {
 	const movieId = useParams().movieId;
 	const { formInputRegister, registerMultipleSelectInput, data, setData, currentData } = useForm(initialValues, movieId);
-	const { user, onLogout } = useContext(UserContext);
+	const { user, onLogout, isDarkTheme } = useContext(UserContext);
 	const { request } = useFetch();
 	const [errors, setErrors] = useState<ValidateErrors>({});
 	const [touched, setTouched] = useState<ValidateErrors>({});
@@ -195,12 +196,12 @@ export default function CreateEditMovie() {
 	const showPosterPreview = data.poster.trim() !== "" && isValidUrl(data.poster);
 
 	return (
-		<div className={styles.wrapper}>
+		<div className={`${styles.wrapper} ${!isDarkTheme ? theme["white-theme"] : ""}`}>
 			<div className={styles.container}>
 
 				{/* ─── Page header ─── */}
-				<div className={styles.pageEyebrow}>Film Management</div>
-				<h1 className={styles.pageTitle}>{movieId ? `Edit Movie ${data.title}` : "Add a New Movie"}</h1>
+				<div className={`${styles.pageEyebrow} ${!isDarkTheme ? theme["pageEyebrow"] : ""}`}>Film Management</div>
+				<h1 className={`${styles.pageTitle} ${!isDarkTheme ? theme["text"] : ""}`}>{movieId ? `Edit Movie ${data.title}` : "Add a New Movie"}</h1>
 				<p className={styles.pageSubtitle}>
 					{movieId ? "Modify the details below to update the movie information." : "Fill in the details below to add a film to the movies catalogue."}
 				</p>
@@ -208,7 +209,7 @@ export default function CreateEditMovie() {
 				<form action={actionHandler} noValidate>
 
 					{/* ─── Card 1: Core info ─── */}
-					<div className={styles.card}>
+					<div className={`${styles.card} ${!isDarkTheme ? theme["card"] : ""}`}>
 						<div className={styles.cardTitle}>Core Information</div>
 
 						<div className={styles.formGrid}>
@@ -222,7 +223,7 @@ export default function CreateEditMovie() {
 									id="title"
 									{...formInputRegister("title")}
 									type="text"
-									className={`${styles.input}${errors.title && touched.title ? ` ${styles["input--error"]}` : ""}`}
+									className={`${styles.input}${!isDarkTheme ? theme["box"] : ""} ${errors.title && touched.title ? ` ${styles["input--error"]}` : ""}`}
 									placeholder="e.g. Oppenheimer"
 									autoComplete="off"
 									onBlur={validateHandler}
@@ -239,7 +240,7 @@ export default function CreateEditMovie() {
 									id="tagline"
 									{...formInputRegister("tagline")}
 									type="text"
-									className={`${styles.input}${errors.tagline && touched.tagline ? ` ${styles["input--error"]}` : ""}`}
+									className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.tagline && touched.tagline ? ` ${styles["input--error"]}` : ""}`}
 									placeholder="e.g. A Brand New Day starts now."
 									autoComplete="off"
 									onBlur={validateHandler}
@@ -256,7 +257,7 @@ export default function CreateEditMovie() {
 									id="director"
 									{...formInputRegister("director")}
 									type="text"
-									className={`${styles.input}${errors.director && touched.director ? ` ${styles["input--error"]}` : ""}`}
+									className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.director && touched.director ? ` ${styles["input--error"]}` : ""}`}
 									placeholder="e.g. Christopher Nolan"
 									onBlur={validateHandler}
 								/>
@@ -272,7 +273,7 @@ export default function CreateEditMovie() {
 									id="writtenBy"
 									{...formInputRegister("writtenBy")}
 									type="text"
-									className={`${styles.input}${errors.writtenBy && touched.writtenBy ? ` ${styles["input--error"]}` : ""}`}
+									className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.writtenBy && touched.writtenBy ? ` ${styles["input--error"]}` : ""}`}
 									placeholder="e.g. Manel Santisteban"
 									onBlur={validateHandler}
 								/>
@@ -290,7 +291,7 @@ export default function CreateEditMovie() {
 									multiple
 									size={7}
 									onBlur={validateHandler}
-									className={`${styles.input}${errors.genre && touched.genre ? ` ${styles["input--error"]}` : ""}`}
+									className={`${styles.input} ${errors.genre && touched.genre ? ` ${styles["input--error"]}` : ""}`}
 								>
 									{genres.map((genre) => (
 										<option key={genre} value={genre}>
@@ -319,7 +320,7 @@ export default function CreateEditMovie() {
 									id="releaseDate"
 									type="text"
 									{...formInputRegister("releaseDate")}
-									className={`${styles.input}${errors.releaseDate && touched.releaseDate ? ` ${styles["input--error"]}` : ""}`}
+									className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.releaseDate && touched.releaseDate ? ` ${styles["input--error"]}` : ""}`}
 									placeholder="e.g. May 2"
 									onBlur={validateHandler}
 								/>

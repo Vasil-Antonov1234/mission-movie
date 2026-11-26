@@ -3,9 +3,10 @@ import UserContext from "../../contexts/UserContext";
 import { Navigate, Outlet } from "react-router";
 
 export default function IsGuest() {
-    const { isAuthenticated } = useContext(UserContext);
+    const { isAuthenticated, onChangeTheme } = useContext(UserContext);
 
     if (!isAuthenticated) {
+        onChangeTheme();
         return <Navigate to="/login" />;
     };
 
