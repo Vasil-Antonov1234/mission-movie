@@ -4,7 +4,7 @@ export function errorMessageHandler<T>(error: T) {
     let message = "An unexpected error occurred";
 
     if ((error instanceof DOMException || error instanceof Error) && error.name === "AbortError") {
-        return;
+        return message;
     };
 
     if (error instanceof Error) {
@@ -20,4 +20,5 @@ export function errorMessageHandler<T>(error: T) {
     };
     
     toast.error(message);
+    return message;
 };

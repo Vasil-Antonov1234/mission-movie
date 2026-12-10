@@ -40,10 +40,12 @@
     color: #e8e2d9;
     letter-spacing: -0.02em;
     text-decoration: none;
+    transition: background-color 1.2s, color 1.2s;
 }
 
 .logo-accent {
     color: #e8b84b;
+    transition: background-color 1.2s, color 1.2s;
 }
 
 .nav-link {
@@ -318,7 +320,6 @@
 
     .search-icon-active {
         font-size: 34px;
-        ;
         color: #e8b84b;
     }
 

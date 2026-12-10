@@ -3,10 +3,11 @@ import styles from "./Header.module.css";
 import { Link, NavLink, useNavigate } from "react-router";
 import ButtonSecondary from "../buttons/ButtonSecondary";
 import UserContext from "../../contexts/UserContext";
+import theme from "../Theme.module.css";
 
 
 export default function Header() {
-    const { isAuthenticated, onLogout } = useContext(UserContext);
+    const { isAuthenticated, onLogout, isDarkTheme } = useContext(UserContext);
 
     const [searchQuery, setSearchQuery] = useState("");
     // const [isActive, setIsactive] = useState(false);
@@ -48,7 +49,7 @@ export default function Header() {
     };
 
     return (
-        <nav className={mobileNavOpen ? `${styles["navbar"]} ${styles["logo-hamburger-menu-wrapper-open"]}` : `${styles["navbar"]} ${styles["logo-hamburger-menu-wrapper-close"]}`}>
+        <nav className={mobileNavOpen ? `${styles["navbar"]} ${styles["logo-hamburger-menu-wrapper-open"]}` : `${styles["navbar"]} ${styles["logo-hamburger-menu-wrapper-close"]} ${!isDarkTheme ? theme["header-white"] : ""}`}>
             <div className={mobileNavOpen ? styles["navbar-left"] : `${styles["navbar-left"]} ${styles["small"]}`}>
                 <div className={styles["logo-hamburger-menu-wrapper"]}>
                     <Link to="/" className={styles["logo"]}>
@@ -61,19 +62,19 @@ export default function Header() {
                     </div>
                 </div>
                 <div className={styles["navbar-links"]}>
-                    <NavLink to="/" onClick={mobileNavClose} className={({ isActive }) => isActive ? styles["nav-link--active"] : styles["nav-link"]}>Home</NavLink>
-                    <NavLink to="/movies/catalog" onClick={mobileNavClose} className={({ isActive }) => isActive ? styles["nav-link--active"] : styles["nav-link"]}>
+                    <NavLink to="/" onClick={mobileNavClose} className={({ isActive }) => isActive ? styles["nav-link--active"] : isDarkTheme ? styles["nav-link"] : theme["header-link"]}>Home</NavLink>
+                    <NavLink to="/movies/catalog" onClick={mobileNavClose} className={({ isActive }) => isActive ? styles["nav-link--active"] : isDarkTheme ? styles["nav-link"] : theme["header-link"]}>
                         ReelList
                     </NavLink>
-                    <NavLink to="/reviews/catalog" onClick={mobileNavClose} className={({ isActive }) => isActive ? styles["nav-link--active"] : styles["nav-link"]}>Reviews</NavLink>
-                    <NavLink to="/cast/catalog" onClick={mobileNavClose} className={({ isActive }) => isActive ? styles["nav-link--active"] : styles["nav-link"]} >Actors</NavLink>
+                    <NavLink to="/reviews/catalog" onClick={mobileNavClose} className={({ isActive }) => isActive ? styles["nav-link--active"] : isDarkTheme ? styles["nav-link"] : theme["header-link"]}>Reviews</NavLink>
+                    <NavLink to="/cast/catalog" onClick={mobileNavClose} className={({ isActive }) => isActive ? styles["nav-link--active"] : isDarkTheme ? styles["nav-link"] : theme["header-link"]} >Actors</NavLink>
                 </div>
             </div>
             <div className={styles["navbar-right"]}>
                 <div className={styles["search-wrapper"]}>
                     {/* <span className={styles["search-icon"]}>⌕</span> */}
                     <input
-                        className={searchQuery.trim().length ? `${styles["search-input"]} ${styles["search-input-active"]}` : `${styles["search-input"]}`}
+                        className={searchQuery.trim().length ? `${styles["search-input"]} ${styles["search-input-active"]}` : `${isDarkTheme ? styles["search-input"] : theme["search-input"]}`}
                         placeholder="Search…"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
@@ -106,7 +107,7 @@ export default function Header() {
                     </Link>
                     <ButtonSecondary text="Logout" clickHandler={logoutHandler} />
                 </Activity>
-                <Link to="/users/profile" onClick={mobileNavClose} className={styles["nav-link"]}>{user.firstName} {user.lastName}</Link>
+                <NavLink to="/users/profile" onClick={mobileNavClose} className={({ isActive }) => isActive ? styles["nav-link--active"] : isDarkTheme ? styles["nav-link"] : theme["header-link"]}>{user.firstName} {user.lastName}</NavLink>
             </div>
         </nav>
     );

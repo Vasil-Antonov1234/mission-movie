@@ -1,6 +1,7 @@
 import { useContext, useEffect, useMemo, useState } from "react";
 import type { Config, Method, Options } from "../types/types";
 import { errorMessageHandler } from "../utils/errorUtil";
+// import { toast } from "react-toastify";
 import UserContext from "../contexts/UserContext";
 
 const BASE_URL = `${import.meta.env.VITE_API_URL}`;
@@ -53,6 +54,7 @@ export default function useFetch<T>(url?: string, initialState?: T, config: Conf
                 if (errorMessageHandler(error) === "Invalid token") {
                     onLogout("/login")
                 }
+                // toast.error(errorMessageHandler(error));
             } finally {
                 setIsPending(false);
             };

@@ -31,14 +31,14 @@ div .text-inverse,
     color: #e8e2d9;
 }
 
-.white-theme .btnDanger, 
+.white-theme .btnDanger,
 div .btnDanger,
 .btnDanger {
     background-color: white;
     color: rgb(102, 28, 32);
 }
 
-.white-theme .btnDanger:hover, 
+.white-theme .btnDanger:hover,
 div .btnDanger:hover,
 .btnDanger:hover {
     color: white;
@@ -134,4 +134,64 @@ div .top-user-card {
 
 div .top-user-card:hover {
     background-color: rgb(252, 236, 198);
+}
+
+nav.header-white {
+    background-color: rgb(151, 150, 150);
+    transition: background-color 1.2s, color 1.2s;
+}
+
+nav div .header-link {
+    color: rgb(0, 0, 0);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+}
+
+.header-link:hover {
+    color: #e8e2d9;
+}
+
+.search-input {
+    background: #fafafa;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 8px 16px 8px 16px;
+    color: #e8e2d9;
+    font-size: 14px;
+    font-family: inherit;
+    width: 81px;
+    transition: border-color 0.2s, width 0.3s;
+    outline: none;
+}
+
+.search-input:focus {
+    border-color: #444;
+    width: 210px;
+}
+
+.search-input-active {
+    border-color: #e8b84b;
+}
+
+.search-input-active:focus {
+    border-color: #e8b84b;
+}
+
+.search-input::placeholder {
+    color: #aaa4a4;
+}
+
+.search-icon {
+    color: whitesmoke;
+    font-size: 34px;
+    border: none;
+    padding: 0;
+}
+
+.search-icon-active {
+    font-size: 34px;
+    color: #e8b84b;
 }
