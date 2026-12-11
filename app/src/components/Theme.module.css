@@ -195,3 +195,57 @@ nav div .header-link {
     font-size: 34px;
     color: #e8b84b;
 }
+
+.hero-overlay-h {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(224, 224, 224, 0.95) 30%, rgba(13, 13, 13, 0.1) 70%);
+}
+
+.hero-overlay-v {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, #0d0d0d 0%, transparent 30%);
+}
+
+.section-label {
+    font-size: clamp(3px, 5vw, 11px);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgb(102, 28, 32);
+    font-weight: 500;
+    margin-bottom: 14px;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.5rem, 10vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #1f1e1e;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+}
+
+.hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: rgb(102, 28, 32);
+}
+
+.hero-meta-dot {
+    color: rgb(102, 28, 32);
+}
+
+.cta-btn--secondary {
+    background: transparent;
+    color: #1f1e1e;
+    border: 1px solid #2e2e2e;
+}
+
+.cta-btn--secondary:hover {
+    border-color: #adacac;
+}
