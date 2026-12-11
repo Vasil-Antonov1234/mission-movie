@@ -1,5 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap');
 
+/* DETAIL SECTION */
+.detail-section {
+    background: #0d0d0d;
+}
+
 /* ─── PAGE WRAPPER ─── */
 .detail-wrapper {
     background: #0d0d0d;
