@@ -434,3 +434,57 @@ div .comment-item {
     background: #e8e2d9;
     color: #1f1e1e;
 }
+
+.cast-card {
+    background: #e8e2d9;
+    border: 1px solid #1e1e1e;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    width: fit-content;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.cast-card:hover {
+    transform: translateY(-4px);
+    border-color: #333;
+}
+
+div .cast-card-name {
+    color: #1f1e1e;
+}
+
+.review-card {
+    background: #e8e2d9;
+    border: 1px solid #1e1e1e;
+    border-radius: 10px;
+    padding: 24px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: unset;
+    max-width: 500px;
+    overflow: hidden;
+}
+
+.review-card:hover {
+    border-color: #e8b84b;
+    box-shadow: 0 0 10px 3px #0d0d0d;
+}
+
+.review-card-excerpt {
+    font-size: clamp(5px, 6vw, 14px);
+    line-height: 1.75;
+    color: #1e1e1e;
+    font-style: italic;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 400;
+    margin-bottom: 16px;
+    max-width: 140ch;
+    max-height: 100px;
+    overflow: hidden;
+}
