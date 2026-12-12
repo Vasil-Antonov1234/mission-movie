@@ -257,15 +257,13 @@ div .detail-wrapper {
 .detail-hero-overlay-h {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        to right,
-        ghostwhite 0%,
-        rgba(224, 224, 224, 0.35) 10%,
-        rgba(224, 224, 224, 0.1) 24%,
-        rgba(224, 224, 224, 0.1) 76%,
-        rgba(224, 224, 224, 0.35) 90%,
-        ghostwhite 100%
-    );
+    background: linear-gradient(to right,
+            ghostwhite 0%,
+            rgba(224, 224, 224, 0.35) 10%,
+            rgba(224, 224, 224, 0.1) 24%,
+            rgba(224, 224, 224, 0.1) 76%,
+            rgba(224, 224, 224, 0.35) 90%,
+            ghostwhite 100%);
 }
 
 .detail-hero-overlay-v {
@@ -339,4 +337,57 @@ div .score-card-value {
 
 div .score-card-value--gold {
     color: rgb(102, 28, 32);
+}
+
+.sidebar-card {
+    background: #e8e2d9;
+    border: 1px solid #1e1e1e;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.sidebar-info-value {
+    color: #444;
+    font-size: clamp(7px, 7vw, 14px);
+    font-weight: 400
+}
+
+.sidebar-tag {
+    border: 1px solid #2a2a2a;
+    color: #a09890;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: transparent;
+    font-family: inherit;
+}
+
+.sidebar-tag:hover {
+    border-color: #555;
+    color: #444;
+}
+
+.writeReviewCta {
+  background: #7a7068;
+  border: 1px dashed rgba(122, 112, 104, 0.7);
+  border-radius: 14px;
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.writeReviewCtaText {
+  font-size: 13px;
+  color: ghostwhite;
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+div .no-cats {
+    color: #7a7068;
 }

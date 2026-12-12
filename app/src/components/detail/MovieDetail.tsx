@@ -345,7 +345,7 @@ export default function MovieDetail() {
                             </div>
                         </section>
                         <Activity mode={movie.casts && movie.casts.length > 0 ? "hidden" : "visible"}>
-                            <h2 className={styles["no-cats"]}>Nothing here yet.
+                            <h2 className={`${styles["no-cats"]} ${isDarkTheme ? "" : theme["no-cats"]}`}>Nothing here yet.
                                 <Activity mode={isOwner ? "visible" : "hidden"}>
                                     <p>
                                         <Link to={`/movies/${movieId}/attach`} className={styles["section-link"]}>Click to attach the first.</Link>
@@ -368,7 +368,7 @@ export default function MovieDetail() {
                         </section>
 
                         <Activity mode={reviews ? reviews.length > 0 ? "hidden" : "visible" : "hidden"}>
-                            <h2 className={styles["nothing-yet"]}>No reviews about this movie yet
+                            <h2 className={`${styles["nothing-yet"]} ${isDarkTheme ? "" : theme["no-cats"]}`}>No reviews about this movie yet
                                 <p>
                                     <Link to={`/reviews/${movie.id}/create`} className={styles["section-link"]}>Click to write the first one.</Link>
                                 </p>
@@ -380,62 +380,62 @@ export default function MovieDetail() {
                     <aside className={styles["detail-sidebar"]}>
 
                         {/* Film details */}
-                        <div className={styles["sidebar-card"]}>
+                        <div className={isDarkTheme ? styles["sidebar-card"] : theme["sidebar-card"]}>
                             <div className={styles["sidebar-card-title"]}>Film details</div>
                             <div className={styles["sidebar-info-list"]}>
                                 <div className={styles["sidebar-info-item"]}>
                                     <span className={styles["sidebar-info-label"]}>Director</span>
-                                    <span className={styles["sidebar-info-value"]}>{movie.director}</span>
+                                    <span className={isDarkTheme ? styles["sidebar-info-value"] : theme["sidebar-info-value"]}>{movie.director}</span>
                                 </div>
                                 <div className={styles["sidebar-info-item"]}>
                                     <span className={styles["sidebar-info-label"]}>Written by</span>
-                                    <span className={styles["sidebar-info-value"]}>{movie.writtenBy}</span>
+                                    <span className={isDarkTheme ? styles["sidebar-info-value"] : theme["sidebar-info-value"]}>{movie.writtenBy}</span>
                                 </div>
                                 <div className={styles["sidebar-info-item"]}>
                                     <span className={styles["sidebar-info-label"]}>Studio</span>
-                                    <span className={styles["sidebar-info-value"]}>{movie.studio}</span>
+                                    <span className={isDarkTheme ? styles["sidebar-info-value"] : theme["sidebar-info-value"]}>{movie.studio}</span>
                                 </div>
                                 <div className={styles["sidebar-info-item"]}>
                                     <span className={styles["sidebar-info-label"]}>Release Date</span>
-                                    <span className={styles["sidebar-info-value"]}>{`${movie.releaseDate}, ${movie.year}`}</span>
+                                    <span className={isDarkTheme ? styles["sidebar-info-value"] : theme["sidebar-info-value"]}>{`${movie.releaseDate}, ${movie.year}`}</span>
                                 </div>
                                 <div className={styles["sidebar-info-item"]}>
                                     <span className={styles["sidebar-info-label"]}>Runtime</span>
-                                    <span className={styles["sidebar-info-value"]}>{movie.duration}</span>
+                                    <span className={isDarkTheme ? styles["sidebar-info-value"] : theme["sidebar-info-value"]}>{movie.duration}</span>
                                 </div>
                                 <div className={styles["sidebar-info-item"]}>
                                     <span className={styles["sidebar-info-label"]}>Language</span>
-                                    <span className={styles["sidebar-info-value"]}>{movie.language}</span>
+                                    <span className={isDarkTheme ? styles["sidebar-info-value"] : theme["sidebar-info-value"]}>{movie.language}</span>
                                 </div>
                                 <div className={styles["sidebar-info-item"]}>
                                     <span className={styles["sidebar-info-label"]}>Country</span>
-                                    <span className={styles["sidebar-info-value"]}>{movie.country}</span>
+                                    <span className={isDarkTheme ? styles["sidebar-info-value"] : theme["sidebar-info-value"]}>{movie.country}</span>
                                 </div>
                                 <div className={styles["sidebar-info-item"]}>
                                     <span className={styles["sidebar-info-label"]}>Budget</span>
-                                    <span className={styles["sidebar-info-value"]}>{movie.budget}</span>
+                                    <span className={isDarkTheme ? styles["sidebar-info-value"] : theme["sidebar-info-value"]}>{movie.budget}</span>
                                 </div>
                                 <div className={styles["sidebar-info-item"]}>
                                     <span className={styles["sidebar-info-label"]}>Box Office</span>
-                                    <span className={styles["sidebar-info-value"]}>{movie.boxOffice}</span>
+                                    <span className={isDarkTheme ? styles["sidebar-info-value"] : theme["sidebar-info-value"]}>{movie.boxOffice}</span>
                                 </div>
                             </div>
                         </div>
 
                         {/* Genres */}
-                        <div className={styles["sidebar-card"]}>
+                        <div className={isDarkTheme ? styles["sidebar-card"] : theme["sidebar-card"]}>
                             <div className={styles["sidebar-card-title"]}>Genres</div>
                             <div className={styles["sidebar-tags"]}>
                                 {movie.genre.split(", ").map((g) => (
-                                    <button key={g} className={styles["sidebar-tag"]}>{g}</button>
+                                    <button key={g} className={isDarkTheme ? styles["sidebar-tag"] : theme["sidebar-tag"]}>{g}</button>
                                 ))}
                             </div>
                         </div>
 
                         {/* Write your own review CTA */}
                         <Activity mode={hasWrittenReview ? "hidden" : "visible"}>
-                            <div className={styles.writeReviewCta}>
-                                <div className={styles.writeReviewCtaText}>
+                            <div className={isDarkTheme ? styles.writeReviewCta : theme.writeReviewCta}>
+                                <div className={isDarkTheme ? styles.writeReviewCtaText : theme.writeReviewCtaText}>
                                     Have you seen <strong>{movie.title}</strong>? Share your own take.
                                 </div>
                                 <Link to={`/reviews/${movie.id}/create`}>
@@ -447,7 +447,7 @@ export default function MovieDetail() {
                         </Activity>
 
                         {/* Similar films */}
-                        <div className={styles["sidebar-card"]}>
+                        <div className={isDarkTheme ? styles["sidebar-card"] : theme["sidebar-card"]}>
                             <div className={styles["sidebar-card-title"]}>Similar Films</div>
                             <div className={styles["similar-list"]}>
                                 {similarMovies.map((film) => (

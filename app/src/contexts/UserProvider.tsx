@@ -61,7 +61,6 @@ export default function UserProvider({ children }: { children: React.ReactNode }
                 navigate("/");
             };
         };
-
     };
 
     const isAuthenticated = !!user?.accessToken;
