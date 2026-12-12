@@ -45,3 +45,7 @@
 .link {
     all: unset;
 }
+
+.rating-badge {
+    color: #e8b84b;
+}

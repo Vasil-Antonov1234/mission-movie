@@ -370,7 +370,7 @@ export default function MovieDetail() {
                         <Activity mode={reviews ? reviews.length > 0 ? "hidden" : "visible" : "hidden"}>
                             <h2 className={`${styles["nothing-yet"]} ${isDarkTheme ? "" : theme["no-cats"]}`}>No reviews about this movie yet
                                 <p>
-                                    <Link to={`/reviews/${movie.id}/create`} className={styles["section-link"]}>Click to write the first one.</Link>
+                                    <Link to={`/reviews/${movie.id}/create`} className={`${styles["section-link"]} ${!isDarkTheme ? theme["section-link"] : ""}`}>Click to write the first one.</Link>
                                 </p>
                             </h2>
                         </Activity>

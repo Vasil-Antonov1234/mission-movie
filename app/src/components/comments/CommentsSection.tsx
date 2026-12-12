@@ -1,5 +1,6 @@
 import { Activity, useContext, useState } from "react";
 import styles from "./CommentsSection.module.css";
+import theme from "../Theme.module.css";
 import type { CommentData } from "../../types/types";
 import Comment from "./Comment";
 import ButtonPrimary from "../buttons/ButtonPrimary";
@@ -18,7 +19,7 @@ type CommentsSectionProps = {
 export default function CommentsSection({ owner, onRate, hasRated }: CommentsSectionProps) {
     const [userRating, setUserRating] = useState(0);
     const [hoverRating, setHoverRating] = useState(0);
-    const { isAuthenticated, user } = useContext(UserContext);
+    const { isAuthenticated, user, isDarkTheme } = useContext(UserContext);
     const { request } = useFetch();
 
     const movieId = useParams().movieId
@@ -73,8 +74,8 @@ export default function CommentsSection({ owner, onRate, hasRated }: CommentsSec
 
     return (
         <section className={styles["comments-section"]}>
-            <div className={styles["section-label"]}>Community</div>
-            <h2 className={styles["synopsis-heading"]}>Comments</h2>
+            <div className={`${styles["section-label"]} ${!isDarkTheme ? theme["section-label"] : ""}`}>Community</div>
+            <h2 className={`${styles["synopsis-heading"]} ${!isDarkTheme ? theme["synopsis-heading"] : ""}`}>Comments</h2>
 
             {/* Rate this film */}
             <Activity mode={isAuthenticated && !owner ? "visible" : "hidden"}>
@@ -89,14 +90,14 @@ export default function CommentsSection({ owner, onRate, hasRated }: CommentsSec
                                         onClick={() => setUserRating(star)}
                                         onMouseEnter={() => setHoverRating(star)}
                                         onMouseLeave={() => setHoverRating(0)}
-                                        className={star <= (hoverRating || userRating) ? `${styles["star"]} ${styles["star-gold"]}` : styles["star"]}
+                                        className={star <= (hoverRating || userRating) ? `${styles["star"]} ${styles["star-gold"]}` : `${isDarkTheme ? styles["star"] : theme["star"]}`}
                                     >
                                         ★
                                     </span>
                                 ))}
                             </div>
                             {userRating > 0 && (
-                                <span className={styles["user-rating"]}>
+                                <span className={isDarkTheme ? styles["user-rating"] : theme["user-rating"]}>
                                     {["", "Poor", "Poor", "Fair", "Fair", "Fair", "Good", "Good", "Great", "Great", "Masterpiece"][userRating]}
                                 </span>
                             )}
@@ -104,7 +105,7 @@ export default function CommentsSection({ owner, onRate, hasRated }: CommentsSec
                         </div>
                     </Activity>
                     <div className={styles["rate-wrapper"]}>
-                        <textarea className={styles["comment-item"]} placeholder="Write a comment..." name="content"></textarea>
+                        <textarea className={`${styles["comment-item"]} ${!isDarkTheme ? theme["comment-item"] : ""}`} placeholder="Write a comment..." name="content"></textarea>
                         <ButtonPrimary text="Submit" />
                     </div>
                 </form>
@@ -116,7 +117,7 @@ export default function CommentsSection({ owner, onRate, hasRated }: CommentsSec
                 ))}
             </div>
             <Activity mode={commentsData.length ? "hidden" : "visible"}>
-                <h2 className={styles["nothing-yet"]}>No comments yet</h2>
+                <h2 className={`${styles["nothing-yet"]} ${!isDarkTheme ? theme["no-cats"] : ""}`}>No comments yet</h2>
             </Activity>
         </section>
     );
