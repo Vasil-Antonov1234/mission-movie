@@ -488,3 +488,65 @@ div .cast-card-name {
     max-height: 100px;
     overflow: hidden;
 }
+
+div .movieBanner {
+    background-color: #ffffff;
+}
+
+div .movieBannerBackdrop {
+    filter: none;
+    opacity: 0.15;
+}
+
+div .movieTitle {
+    color: #1f1e1e;
+}
+
+.movieMetaItem {
+  font-size: 13px;
+  color: #444;
+}
+
+div .reviewerAvatar {
+    background: whitesmoke;
+    color: rgb(102, 28, 32);
+}
+
+div .reviewBody {
+    color: #444;
+}
+
+div .reaction {
+    border-color: #a09890;
+}
+
+.reactionBtn {
+  color: #a09890;
+}
+
+.reactionBtn:hover {
+  border-color: #444;
+  color: #444;
+}
+
+div .reactionBtnActive {
+  border-color: whitesmoke;
+  color: whitesmoke;
+  background: rgb(102, 28, 32);
+}
+
+div .sidebarCard {
+    background: #e8e2d9;
+}
+
+div .scoreBar {
+    background: #ccc;
+}
+
+div .scoreBarFill {
+    background: rgb(102, 28, 32);
+}
+
+div .moreReviewTitle {
+    color: rgb(102, 28, 32);
+}

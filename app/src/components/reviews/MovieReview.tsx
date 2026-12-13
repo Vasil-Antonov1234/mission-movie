@@ -10,6 +10,7 @@ import { convertDate } from "../../utils/convertDate";
 import { calculateReviewTotalScore } from "../../utils/calculateReviewTotalScore";
 import { toast } from "react-toastify";
 import usePageTitle from "../../hooks/usePageTitle";
+import theme from "../Theme.module.css";
 
 // ─── HELPERS ─────────────────────────────────────────────────────────────────
 
@@ -58,7 +59,7 @@ const initialState: Review = {
 // ─── COMPONENT ────────────────────────────────────────────────────────────────
 
 export default function MovieReview() {
-    const { user, isAuthenticated, onLogout } = useContext(UserContext);
+    const { user, isAuthenticated, onLogout, isDarkTheme } = useContext(UserContext);
     const { reviewId } = useParams();
     const { data: review, BASE_URL, request } = useFetch(`/reviews/${reviewId}`, initialState);
     const [hasWrittenReview, setHaswrittenReview] = useState(false);
@@ -224,11 +225,11 @@ export default function MovieReview() {
     // };
 
     return (
-        <div className={styles.wrapper}>
+        <div className={`${styles.wrapper} ${isDarkTheme ? "" : theme["white-theme"]}`}>
             <div className={styles.container}>
 
                 {/* ─── Eyebrow ─── */}
-                <div className={styles.pageEyebrow}>Film Review</div>
+                <div className={`${styles.pageEyebrow} ${isDarkTheme ? "" : theme["detail-tagline"]}`}>Film Review</div>
 
                 {/* ─── LAYOUT ─── */}
                 <div className={styles.layout}>
@@ -237,9 +238,9 @@ export default function MovieReview() {
                     <main className={styles.main}>
 
                         {/* Movie banner */}
-                        <div className={styles.movieBanner}>
+                        <div className={`${styles.movieBanner} ${isDarkTheme ? "" : theme["movieBanner"]}`}>
                             <div
-                                className={styles.movieBannerBackdrop}
+                                className={`${styles.movieBannerBackdrop} ${isDarkTheme ? "" : theme["movieBannerBackdrop"]}`}
                                 style={{ backgroundImage: `url(${review?.movie.poster})` }}
                             />
                             <div className={styles.movieBannerContent}>
@@ -249,13 +250,13 @@ export default function MovieReview() {
                                     className={styles.moviePoster}
                                 />
                                 <div className={styles.movieInfo}>
-                                    <div className={styles.movieTitle}>{review?.movie.title}</div>
+                                    <div className={`${styles.movieTitle} ${isDarkTheme ? "" : theme["movieTitle"]}`}>{review?.movie.title}</div>
                                     <div className={styles.movieMeta}>
-                                        <span className={styles.movieMetaItem}>{review?.movie.year}</span>
+                                        <span className={`${isDarkTheme ? "" : theme["movieMetaItem"]}`}>{review?.movie.year}</span>
                                         <span className={styles.movieMetaDot}>·</span>
-                                        <span className={styles.movieMetaItem}>{review?.movie.duration}</span>
+                                        <span className={`${isDarkTheme ? "" : theme["movieMetaItem"]}`}>{review?.movie.duration}</span>
                                         <span className={styles.movieMetaDot}>·</span>
-                                        <span className={styles.movieMetaItem}>{review?.movie.director}</span>
+                                        <span className={`${isDarkTheme ? "" : theme["movieMetaItem"]}`}>{review?.movie.director}</span>
                                     </div>
                                     <div className={styles.movieGenreTags}>
                                         {review?.movie.genre?.split(", ").map((g) => (
@@ -267,7 +268,7 @@ export default function MovieReview() {
                         </div>
 
                         {/* ─── Review card ─── */}
-                        <div className={styles.card}>
+                        <div className={`${styles.card} ${isDarkTheme ? "" : theme["score-card"]}`}>
 
                             {/* Spoiler warning */}
                             {/* {{
@@ -281,7 +282,7 @@ export default function MovieReview() {
                             {/* Reviewer info */}
                             <div className={styles.reviewHeader}>
                                 <div className={styles.reviewerInfo}>
-                                    <div className={styles.reviewerAvatar}>
+                                    <div className={`${styles.reviewerAvatar} ${isDarkTheme ? "" : theme["reviewerAvatar"]}`}>
                                         {getInitials(review?.user.firstName, review?.user.lastName)}
                                     </div>
                                     <div>
@@ -298,10 +299,10 @@ export default function MovieReview() {
                             </div>
 
                             {/* Review title */}
-                            <h1 className={styles.reviewTitle}>{review?.movie.title}</h1>
+                            <h1 className={`${styles.reviewTitle} ${isDarkTheme ? "" : theme["movieTitle"]}`}>{review?.movie.title}</h1>
 
                             {/* Review body */}
-                            <div className={styles.reviewBody}>
+                            <div className={`${styles.reviewBody} ${isDarkTheme ? "" : theme["reviewBody"]}`}>
                                 {/* {{
                                     review.body.map((paragraph, i) => (
                                         <p key={i}>{paragraph}</p>
@@ -324,8 +325,8 @@ export default function MovieReview() {
                                 <span className={styles.reactionsLabel}>React:</span>
                                 <button
                                     className={isAuthenticated ?
-                                        `${styles.reaction} ${styles.reactionBtn}${liked ?
-                                            ` ${styles.reactionBtnActive}` :
+                                        `${styles.reaction} ${isDarkTheme ? "" : theme["reaction"]} ${isDarkTheme ? styles.reactionBtn : theme["reactionBtn"]}${liked ?
+                                            ` ${isDarkTheme ? styles.reactionBtnActive : theme["reactionBtnActive"]}` :
                                             ""}` :
                                         `${styles.reaction} ${styles.reactionBtnPassive}`}
                                     onClick={handleLike}
@@ -419,14 +420,14 @@ export default function MovieReview() {
                         </Activity>
 
                         {/* Score breakdown */}
-                        <div className={styles.sidebarCard}>
+                        <div className={`${styles.sidebarCard} ${isDarkTheme ? "" : theme["sidebarCard"]}`}>
                             <div className={styles.sidebarCardTitle}>Score Breakdown</div>
                             <div className={styles.scoreBreakdown}>
                                 <div className={styles.scoreRow}>
                                     <span className={styles.scoreRowLabel}>Director</span>
-                                    <div className={styles.scoreBar}>
+                                    <div className={`${styles.scoreBar} ${isDarkTheme ? "" : theme["scoreBar"]}`}>
                                         <div
-                                            className={styles.scoreBarFill}
+                                            className={`${styles.scoreBarFill} ${isDarkTheme ? "" : theme["scoreBarFill"]}`}
                                             style={{ width: `${(reviewScore.director / 10) * 100}%` }}
                                         />
                                     </div>
@@ -434,9 +435,9 @@ export default function MovieReview() {
                                 </div>
                                 <div className={styles.scoreRow}>
                                     <span className={styles.scoreRowLabel}>Cinematogr.</span>
-                                    <div className={styles.scoreBar}>
+                                    <div className={`${styles.scoreBar} ${isDarkTheme ? "" : theme["scoreBar"]}`}>
                                         <div
-                                            className={styles.scoreBarFill}
+                                            className={`${styles.scoreBarFill} ${isDarkTheme ? "" : theme["scoreBarFill"]}`}
                                             style={{ width: `${(reviewScore.cinematography / 10) * 100}%` }}
                                         />
                                     </div>
@@ -444,9 +445,9 @@ export default function MovieReview() {
                                 </div>
                                 <div className={styles.scoreRow}>
                                     <span className={styles.scoreRowLabel}>Screenplay</span>
-                                    <div className={styles.scoreBar}>
+                                    <div className={`${styles.scoreBar} ${isDarkTheme ? "" : theme["scoreBar"]}`}>
                                         <div
-                                            className={styles.scoreBarFill}
+                                            className={`${styles.scoreBarFill} ${isDarkTheme ? "" : theme["scoreBarFill"]}`}
                                             style={{ width: `${(reviewScore.screenplay / 10) * 100}%` }}
                                         />
                                     </div>
@@ -454,9 +455,9 @@ export default function MovieReview() {
                                 </div>
                                 <div className={styles.scoreRow}>
                                     <span className={styles.scoreRowLabel}>Performance</span>
-                                    <div className={styles.scoreBar}>
+                                    <div className={`${styles.scoreBar} ${isDarkTheme ? "" : theme["scoreBar"]}`}>
                                         <div
-                                            className={styles.scoreBarFill}
+                                            className={`${styles.scoreBarFill} ${isDarkTheme ? "" : theme["scoreBarFill"]}`}
                                             style={{ width: `${(reviewScore.performance / 10) * 100}%` }}
                                         />
                                     </div>
@@ -466,7 +467,7 @@ export default function MovieReview() {
                         </div>
 
                         {/* Other reviews for this movie */}
-                        <div className={styles.sidebarCard}>
+                        <div className={`${styles.sidebarCard} ${isDarkTheme ? "" : theme["sidebarCard"]}`}>
                             <div className={styles.sidebarCardTitle}>More Reviews</div>
                             <div className={styles.moreReviewsList}>
                                 {/* {{
@@ -482,7 +483,7 @@ export default function MovieReview() {
                                 }} */}
                                 {otherReviews?.map((x) => (
                                     <Link to={`/review/${x.id}`} key={x.id} className={styles.moreReviewItem}>
-                                        <div className={styles.moreReviewTitle}>By</div>
+                                        <div className={`${styles.moreReviewTitle} ${isDarkTheme ? "" : theme["moreReviewTitle"]}`}>By</div>
                                         <div className={styles.moreReviewMeta}>
                                             <span className={styles.moreReviewAuthor}>{`${x.user.firstName} ${x.user.lastName}`}</span>
                                         </div>
