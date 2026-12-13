@@ -8,6 +8,7 @@ import UserContext from "../../contexts/UserContext";
 import { errorMessageHandler } from "../../utils/errorUtil";
 import usePageTitle from "../../hooks/usePageTitle";
 import Loading from "../loading/Loading";
+import theme from "../Theme.module.css";
 
 // ─── COMPONENT ────────────────────────────────────────────────────────────────
 
@@ -22,7 +23,7 @@ export default function ActorDetail() {
 
   const { data: movies } = useFetch(`/movies/filmography/${castId}`, initialStateMovie);
   const { data, request, isPending } = useFetch(`/casts/${castId}`, initialStateActor);
-  const { user, onLogout } = useContext(UserContext);
+  const { user, onLogout, isDarkTheme } = useContext(UserContext);
   const navigate = useNavigate();
 
   usePageTitle("Actor Details")
@@ -55,7 +56,7 @@ export default function ActorDetail() {
   }
 
   return (
-    <div className={styles.wrapper}>
+    <div className={`${styles.wrapper} ${isDarkTheme ? "" : theme["detail-wrapper"]}`}>
 
       <Loading isPending={isPending} />
 
@@ -73,8 +74,8 @@ export default function ActorDetail() {
 
           {/* Info */}
           <div className={styles.heroInfo}>
-            <div className={styles.eyebrow}>Actor</div>
-            <h1 className={styles.name}>{`${data?.firstName} ${data?.lastName}`}</h1>
+            <div className={`${styles.eyebrow} ${isDarkTheme ? "" : theme["section-label"]}`}>Actor</div>
+            <h1 className={`${styles.name} ${isDarkTheme ? "" : theme["cast-card-name"]}`}>{`${data?.firstName} ${data?.lastName}`}</h1>
 
             <div className={styles.metaRow}>
               <span className={styles.metaItem}>{data?.placeOfBorn}</span>
@@ -103,9 +104,9 @@ export default function ActorDetail() {
           {/* Biography */}
           <Activity mode={data?.biography ? "visible" : "hidden"}>
             <section className={styles.section}>
-              <div className={styles.sectionLabel}>About</div>
-              <h2 className={styles.sectionHeading}>Biography</h2>
-              <p className={styles.bioText}>{data?.biography}</p>
+              <div className={`${styles.sectionLabel} ${isDarkTheme ? "" : theme["section-label"]}`}>About</div>
+              <h2 className={`${styles.sectionHeading} ${isDarkTheme ? "" : theme["synopsis-heading"]}`}>Biography</h2>
+              <p className={`${styles.bioText} ${isDarkTheme ? "" : theme["synopsis-text"]}`}>{data?.biography}</p>
             </section>
 
             <hr className={styles.sectionDivider} />
@@ -113,8 +114,8 @@ export default function ActorDetail() {
 
           {/* Filmography */}
           <section className={styles.section}>
-            <div className={styles.sectionLabel}>Credits</div>
-            <h2 className={styles.sectionHeading}>Filmography</h2>
+            <div className={`${styles.sectionLabel} ${isDarkTheme ? "" : theme["section-label"]}`}>Credits</div>
+            <h2 className={`${styles.sectionHeading} ${isDarkTheme ? "" : theme["synopsis-heading"]}`}>Filmography</h2>
             <div className={styles.filmGrid}>
               {filmography.map((x) => (
                 <Link key={x.id} to={`/movies/${x.id}/details`} className={styles.link}>
@@ -142,13 +143,13 @@ export default function ActorDetail() {
           {/* Awards */}
           <Activity mode={data?.awards ? "visible" : "hidden"}>
             <section className={styles.section}>
-              <div className={styles.sectionLabel}>Recognition</div>
-              <h2 className={styles.sectionHeading}>Awards & Nominations</h2>
+              <div className={`${styles.sectionLabel} ${isDarkTheme ? "" : theme["section-label"]}`}>Recognition</div>
+              <h2 className={`${styles.sectionHeading} ${isDarkTheme ? "" : theme["synopsis-heading"]}`}>Awards & Nominations</h2>
               <div className={styles.awardsList}>
-                <div className={styles.awardItem}>
+                <div className={`${styles.awardItem} ${isDarkTheme ? "" : theme["score-card"]}`}>
                   <span className={styles.awardIcon}>🏆</span>
                   <div className={styles.awardBody}>
-                    <div className={styles.awardTitle}>{data?.awards}</div>
+                    <div className={`${styles.awardTitle} ${isDarkTheme ? "" : theme["synopsis-text"]}`}>{data?.awards}</div>
                   </div>
                 </div>
               </div>
@@ -161,30 +162,30 @@ export default function ActorDetail() {
         <aside className={styles.sidebar}>
 
           {/* Personal details */}
-          <div className={styles.sidebarCard}>
+          <div className={`${styles.sidebarCard} ${isDarkTheme ? "" : theme["score-card"]}`}>
             <div className={styles.sidebarCardTitle}>Personal Details</div>
             <div className={styles.infoList}>
               <div className={styles.infoItem}>
                 <span className={styles.infoLabel}>Born</span>
-                <span className={styles.infoValue}>{data?.bornDate}</span>
+                <span className={`${styles.infoValue} ${isDarkTheme ? "" : theme["reviewBody"]}`}>{data?.bornDate}</span>
               </div>
               <div className={styles.infoItem}>
                 <span className={styles.infoLabel}>Birthplace</span>
-                <span className={styles.infoValue}>{data?.placeOfBorn}</span>
+                <span className={`${styles.infoValue} ${isDarkTheme ? "" : theme["reviewBody"]}`}>{data?.placeOfBorn}</span>
               </div>
             </div>
           </div>
 
           {/* Social / External links */}
           <Activity mode={data?.imdbProfile || data?.wikipedia ? "visible" : "hidden"}>
-            <div className={styles.sidebarCard}>
+            <div className={`${styles.sidebarCard} ${isDarkTheme ? "" : theme["score-card"]}`}>
               <div className={styles.sidebarCardTitle}>External Links</div>
               <div className={styles.socialList}>
                 <Link
                   to={data?.imdbProfile ? data.imdbProfile : "#"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={styles.socialLink}
+                  className={`${isDarkTheme ? styles.socialLink : theme["socialLink"]}`}
                 >
                   <span className={styles.socialIcon}>🎬</span>
                   IMDb Profile
@@ -194,7 +195,7 @@ export default function ActorDetail() {
                   to={data?.wikipedia ? data.wikipedia : "#"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={styles.socialLink}
+                  className={`${isDarkTheme ? styles.socialLink : theme["socialLink"]}`}
                 >
                   <span className={styles.socialIcon}>📖</span>
                   Wikipedia
