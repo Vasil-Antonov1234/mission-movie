@@ -217,13 +217,13 @@ export default function CreateEditMovie() {
 							{/* Title */}
 							<div className={`${styles.field} ${styles.colSpan2}`}>
 								<label className={styles.label} htmlFor="title">
-									Title <span className={styles.required}>*</span>
+									Title <span className={isDarkTheme ? styles.required : theme["required"]}>*</span>
 								</label>
 								<input
 									id="title"
 									{...formInputRegister("title")}
 									type="text"
-									className={`${styles.input}${!isDarkTheme ? theme["box"] : ""} ${errors.title && touched.title ? ` ${styles["input--error"]}` : ""}`}
+									className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.title && touched.title ? ` ${styles["input--error"]}` : ""}`}
 									placeholder="e.g. Oppenheimer"
 									autoComplete="off"
 									onBlur={validateHandler}
@@ -234,7 +234,7 @@ export default function CreateEditMovie() {
 							{/* Tagline */}
 							<div className={`${styles.field} ${styles.colSpan2}`}>
 								<label className={styles.label} htmlFor="tagline">
-									Tagline <span className={styles.required}>*</span>
+									Tagline <span className={isDarkTheme ? styles.required : theme["required"]}>*</span>
 								</label>
 								<input
 									id="tagline"
@@ -251,7 +251,7 @@ export default function CreateEditMovie() {
 							{/* Director */}
 							<div className={styles.field}>
 								<label className={styles.label} htmlFor="director">
-									Director <span className={styles.required}>*</span>
+									Director <span className={isDarkTheme ? styles.required : theme["required"]}>*</span>
 								</label>
 								<input
 									id="director"
@@ -267,7 +267,7 @@ export default function CreateEditMovie() {
 							{/* Written by */}
 							<div className={styles.field}>
 								<label className={styles.label} htmlFor="writtenBy">
-									Written by <span className={styles.required}>*</span>
+									Written by <span className={isDarkTheme ? styles.required : theme["required"]}>*</span>
 								</label>
 								<input
 									id="writtenBy"
@@ -283,7 +283,7 @@ export default function CreateEditMovie() {
 							{/* Genre */}
 							<div className={styles.field}>
 								<label className={styles.label} htmlFor="genre">
-									Genre <span className={styles.required}>*</span>
+									Genre <span className={isDarkTheme ? styles.required : theme["required"]}>*</span>
 								</label>
 								<select
 									id="genre"
@@ -291,7 +291,7 @@ export default function CreateEditMovie() {
 									multiple
 									size={7}
 									onBlur={validateHandler}
-									className={`${styles.input} ${errors.genre && touched.genre ? ` ${styles["input--error"]}` : ""}`}
+									className={`${styles.input} ${!isDarkTheme ? theme["select"] : ""} ${errors.genre && touched.genre ? ` ${styles["input--error"]}` : ""}`}
 								>
 									{genres.map((genre) => (
 										<option key={genre} value={genre}>
@@ -301,12 +301,12 @@ export default function CreateEditMovie() {
 								</select>
 								{touched.genre && <span className={styles.errorMsg}>{errors.genre}</span>}
 							</div>
-							<span className={`${styles.label} ${styles.genre}`}>{data.genre}</span>
+							<span className={`${styles.label} ${isDarkTheme ? styles.genre : theme["genre"]}`}>{data.genre}</span>
 						</div>
 					</div>
 
 					{/* ─── Card 2: Details ─── */}
-					<div className={styles.card}>
+					<div className={`${styles.card} ${!isDarkTheme ? theme["card"] : ""}`}>
 						<div className={styles.cardTitle}>Film Details</div>
 
 						<div className={styles.formGridThree}>
@@ -314,7 +314,7 @@ export default function CreateEditMovie() {
 							{/* Release date */}
 							<div className={styles.field}>
 								<label className={styles.label} htmlFor="releaseDate">
-									Release date <span className={styles.required}>*</span>
+									Release date <span className={isDarkTheme ? styles.required : theme["required"]}>*</span>
 								</label>
 								<input
 									id="releaseDate"
@@ -330,7 +330,7 @@ export default function CreateEditMovie() {
 							{/* Year */}
 							<div className={styles.field}>
 								<label className={styles.label} htmlFor="year">
-									Year <span className={styles.required}>*</span>
+									Year <span className={isDarkTheme ? styles.required : theme["required"]}>*</span>
 								</label>
 								<input
 									id="year"
@@ -338,7 +338,7 @@ export default function CreateEditMovie() {
 									{...formInputRegister("year")}
 									min={1888}
 									max={currentYear + 5}
-									className={`${styles.input}${errors.year && touched.year ? ` ${styles["input--error"]}` : ""}`}
+									className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.year && touched.year ? ` ${styles["input--error"]}` : ""}`}
 									placeholder={String(currentYear)}
 									onBlur={validateHandler}
 								/>
@@ -348,13 +348,13 @@ export default function CreateEditMovie() {
 							{/* Duration */}
 							<div className={styles.field}>
 								<label className={styles.label} htmlFor="duration">
-									Duration <span className={styles.required}>*</span>
+									Duration <span className={isDarkTheme ? styles.required : theme["required"]}>*</span>
 								</label>
 								<input
 									id="duration"
 									{...formInputRegister("duration")}
 									type="text"
-									className={`${styles.input}${errors.duration && touched.duration ? ` ${styles["input--error"]}` : ""}`}
+									className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.duration && touched.duration ? ` ${styles["input--error"]}` : ""}`}
 									placeholder="e.g. 2h 46m"
 									onBlur={validateHandler}
 								/>
@@ -367,13 +367,13 @@ export default function CreateEditMovie() {
 							{/* Studio */}
 							<div className={styles.field}>
 								<label className={styles.label} htmlFor="studio">
-									Studio <span className={styles.required}>*</span>
+									Studio <span className={isDarkTheme ? styles.required : theme["required"]}>*</span>
 								</label>
 								<input
 									id="studio"
 									{...formInputRegister("studio")}
 									type="text"
-									className={`${styles.input}${errors.studio && touched.studio ? ` ${styles["input--error"]}` : ""}`}
+									className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.studio && touched.studio ? ` ${styles["input--error"]}` : ""}`}
 									placeholder="e.g. Netflix"
 									onBlur={validateHandler}
 								/>
@@ -383,13 +383,13 @@ export default function CreateEditMovie() {
 							{/* Language */}
 							<div className={styles.field}>
 								<label className={styles.label} htmlFor="language">
-									Language <span className={styles.required}>*</span>
+									Language <span className={isDarkTheme ? styles.required : theme["required"]}>*</span>
 								</label>
 								<input
 									id="language"
 									{...formInputRegister("language")}
 									type="text"
-									className={`${styles.input}${errors.language && touched.language ? ` ${styles["input--error"]}` : ""}`}
+									className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.language && touched.language ? ` ${styles["input--error"]}` : ""}`}
 									placeholder="e.g. English"
 									onBlur={validateHandler}
 								/>
@@ -399,13 +399,13 @@ export default function CreateEditMovie() {
 							{/* Country */}
 							<div className={styles.field}>
 								<label className={styles.label} htmlFor="country">
-									Country <span className={styles.required}>*</span>
+									Country <span className={isDarkTheme ? styles.required : theme["required"]}>*</span>
 								</label>
 								<input
 									id="country"
 									{...formInputRegister("country")}
 									type="text"
-									className={`${styles.input}${errors.country && touched.country ? ` ${styles["input--error"]}` : ""}`}
+									className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.country && touched.country ? ` ${styles["input--error"]}` : ""}`}
 									placeholder="e.g. USA"
 									onBlur={validateHandler}
 								/>
@@ -415,13 +415,13 @@ export default function CreateEditMovie() {
 							{/* Budget */}
 							<div className={styles.field}>
 								<label className={styles.label} htmlFor="budget">
-									Budget <span className={styles.required}>*</span>
+									Budget <span className={isDarkTheme ? styles.required : theme["required"]}>*</span>
 								</label>
 								<input
 									id="budget"
 									{...formInputRegister("budget")}
 									type="text"
-									className={`${styles.input}${errors.budget && touched.budget ? ` ${styles["input--error"]}` : ""}`}
+									className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.budget && touched.budget ? ` ${styles["input--error"]}` : ""}`}
 									placeholder="e.g. $100M"
 									onBlur={validateHandler}
 								/>
@@ -431,13 +431,13 @@ export default function CreateEditMovie() {
 							{/* BoxOffice */}
 							<div className={styles.field}>
 								<label className={styles.label} htmlFor="boxOffice">
-									BoxOffice <span className={styles.required}>*</span>
+									BoxOffice <span className={isDarkTheme ? styles.required : theme["required"]}>*</span>
 								</label>
 								<input
 									id="boxOffice"
 									{...formInputRegister("boxOffice")}
 									type="text"
-									className={`${styles.input}${errors.boxOffice && touched.boxOffice ? ` ${styles["input--error"]}` : ""}`}
+									className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.boxOffice && touched.boxOffice ? ` ${styles["input--error"]}` : ""}`}
 									placeholder="e.g. $100 000M"
 									onBlur={validateHandler}
 								/>
@@ -472,10 +472,10 @@ export default function CreateEditMovie() {
 
 
 					{/* ─── Card 3: Media ─── */}
-					<div className={styles.card}>
+					<div className={`${styles.card} ${!isDarkTheme ? theme["card"] : ""}`}>
 						<div className={styles.cardTitle}>Media & Links</div>
 
-						<label htmlFor="posterUpload" className={styles["upload-btn"]}>Upload image</label>
+						<label htmlFor="posterUpload" className={isDarkTheme ? styles["upload-btn"] : theme["upload-btn"]}>Upload image</label>
 						<input
 							id="posterUpload"
 							type="file"
@@ -490,20 +490,20 @@ export default function CreateEditMovie() {
 							{/* Poster URL */}
 							<div className={styles.field}>
 								<label className={styles.label} htmlFor="posterUrl">
-									Or populate an URL here <span className={styles.required}>*</span>
+									Or populate an URL here <span className={isDarkTheme ? styles.required : theme["required"]}>*</span>
 								</label>
 								<input
 									id="posterUrl"
 									{...formInputRegister("poster")}
 									type="url"
-									className={`${styles.input}${errors.poster && touched.poster ? ` ${styles["input--error"]}` : ""}`}
+									className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.poster && touched.poster ? ` ${styles["input--error"]}` : ""}`}
 									placeholder="https://…"
 									onBlur={validateHandler}
 								/>
 								{touched.poster && <span className={styles.errorMsg}>{errors.poster}</span>}
 
 								{/* Live poster preview */}
-								<div className={styles.posterPreviewWrapper}>
+								<div className={`${styles.posterPreviewWrapper} ${!isDarkTheme ? theme["posterPreviewWrapper"] : ""}`}>
 									{showPosterPreview ? (
 										<img
 											src={data.poster}
@@ -530,7 +530,7 @@ export default function CreateEditMovie() {
 									id="trailerUrl"
 									type="url"
 									{...formInputRegister("trailerUrl")}
-									className={`${styles.input}${errors.trailerUrl && touched.trailerUrl ? ` ${styles["input--error"]}` : ""}`}
+									className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.trailerUrl && touched.trailerUrl ? ` ${styles["input--error"]}` : ""}`}
 									placeholder="https://youtube.com/…"
 									onBlur={validateHandler}
 								/>
@@ -544,17 +544,17 @@ export default function CreateEditMovie() {
 					</div>
 
 					{/* ─── Card 4: Synopsis ─── */}
-					<div className={styles.card}>
-						<div className={styles.cardTitle}>Synopsis</div>
+					<div className={`${styles.card} ${!isDarkTheme ? theme["card"] : ""}`}>
+						<div className={styles.cardTitle}>Description</div>
 
 						<div className={styles.field}>
 							<label className={styles.label} htmlFor="synopsis">
-								Synopsis <span className={styles.required}>*</span>
+								Synopsis <span className={isDarkTheme ? styles.required : theme["required"]}>*</span>
 							</label>
 							<textarea
 								id="synopsis"
 								{...formInputRegister("synopsis")}
-								className={`${styles.textarea}${errors.synopsis && touched.synopsis ? ` ${styles["input--error"]}` : ""}`}
+								className={`${styles.textarea} ${!isDarkTheme ? theme["box"] : ""} ${errors.synopsis && touched.synopsis ? ` ${styles["input--error"]}` : ""}`}
 								placeholder="Write a short description of the film…"
 								rows={5}
 								onBlur={validateHandler}
@@ -573,7 +573,7 @@ export default function CreateEditMovie() {
 					<div className={styles.actions}>
 						<button
 							type="button"
-							className={styles.btnSecondary}
+							className={isDarkTheme ? styles.btnSecondary : theme["btnSecondary"]}
 							onClick={handleReset}
 						>
 							Reset
