@@ -647,3 +647,16 @@ div .posterPreviewWrapper {
     border-color: #2a2a2a;
     color: #2a2a2a;
 }
+
+.search-key {
+    color: rgb(99, 10, 10);
+}
+
+.user-name {
+    display: block;
+    text-decoration: none;
+}
+
+.user-name:hover {
+    color: rgb(99, 10, 10);
+}

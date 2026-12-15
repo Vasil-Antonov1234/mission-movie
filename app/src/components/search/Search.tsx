@@ -1,11 +1,13 @@
-import { Activity } from "react";
+import { Activity, useContext } from "react";
 import useFetch from "../../hooks/useFetch";
 import type { Actor, Movie, User } from "../../types/types";
 import MovieCard from "../trending/MovieCard";
 import styles from "./Search.module.css";
+import theme from "../Theme.module.css";
 import { Link, useLocation } from "react-router"
 import CastCardSmall from "../cast/CastCardSmall";
 import usePageTitle from "../../hooks/usePageTitle";
+import UserContext from "../../contexts/UserContext";
 
 type Search = {
     searchQuery: string
@@ -25,17 +27,18 @@ export default function Search() {
     const { data: actors } = useFetch<Actor[]>(`/search/actors?search=search%3D%22${searchQuery.searchQuery}%22`, []);
     const { data: directors } = useFetch<Director[]>(`/search/directors?search=search%3D%22${searchQuery.searchQuery}%22`, []);
     const { data: users } = useFetch<User[]>(`/search/users?search=search%3D%22${searchQuery.searchQuery}%22`, []);
+    const { isDarkTheme } = useContext(UserContext);
     usePageTitle("Search")
 
     return (
-        <section className={styles["trending-section"]}>
+        <section className={`${styles["trending-section"]} ${!isDarkTheme ? theme["white-theme"] : ""}`}>
             <div>
-                <h1 className={styles["section-heading-title"]}>Results for <span className={styles["search-key"]}>"{searchQuery.searchQuery}"</span></h1>
+                <h1 className={`${styles["section-heading-title"]} ${!isDarkTheme ? theme["text"] : ""}`}>Results for <span className={isDarkTheme ? styles["search-key"] : theme["search-key"]}>"{searchQuery.searchQuery}"</span></h1>
             </div>
 
             {/* Movies */}
             <section className={styles["trending-wrapper"]}>
-                <div className={styles["section-label"]}>Movies</div>
+                <div className={`${styles["section-label"]} ${!isDarkTheme ? theme["section-label"] : ""}`}>Movies</div>
                 <div className={styles["trending-container"]}>
                     {movies?.map((movie) => (
                         <MovieCard
@@ -59,7 +62,7 @@ export default function Search() {
 
             {/* Actors */}
             <section className={styles["trending-wrapper"]}>
-                <div className={styles["section-label"]}>Actors</div>
+                <div className={`${styles["section-label"]} ${!isDarkTheme ? theme["section-label"] : ""}`}>Actors</div>
                 <div className={styles["trending-container"]}>
                     {actors?.map((actor) => (
                         <CastCardSmall
@@ -80,10 +83,10 @@ export default function Search() {
 
             {/* Directors */}
             <section className={styles["trending-wrapper"]}>
-                <div className={styles["section-label"]}>Directors</div>
+                <div className={`${styles["section-label"]} ${!isDarkTheme ? theme["section-label"] : ""}`}>Directors</div>
                 {directors?.map((x) =>
                     <div key={x.id} className={styles["film-titles-container"]}>
-                        <span className={styles["director-name"]}>{x.director}</span>
+                        <span className={`${styles["director-name"]} ${!isDarkTheme ? theme["detail-title"] : ""}`}>{x.director}</span>
                         <span className={styles["director-of-films"]}> director of: </span>
                         <Link to={`/movies/${x.id}/details`} className={styles["film-title"]}>{x.title}</Link>
                     </div>
@@ -97,11 +100,11 @@ export default function Search() {
 
             {/* Users */}
             <section className={styles["trending-wrapper"]}>
-                <div className={styles["section-label"]}>Users</div>
+                <div className={`${styles["section-label"]} ${!isDarkTheme ? theme["section-label"] : ""}`}>Users</div>
                 {users?.map((x) => <Link
                     to={`/user/${x.id}/public`} 
                     key={x.id} 
-                    className={`${styles["director-name"]} ${styles["user-name"]}`}>{x.firstName} {x.lastName}
+                    className={`${styles["director-name"]} ${!isDarkTheme ? theme["detail-title"] : ""} ${isDarkTheme ? styles["user-name"] : theme["user-name"]}`}>{x.firstName} {x.lastName}
                     <span className={styles["director-of-films"]}> email: {x.email}</span>
                 </Link>)}
                 <Activity mode={users && users.length ? "hidden" : "visible"}>
