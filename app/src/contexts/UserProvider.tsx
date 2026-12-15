@@ -17,7 +17,7 @@ export default function UserProvider({ children }: { children: React.ReactNode }
         (() => {
             if (user.theme && user.theme === "WHITE") {
                 setIsDarckTheme(false);
-            }
+            };
         })()
 
     }, [user.theme]);
@@ -28,8 +28,8 @@ export default function UserProvider({ children }: { children: React.ReactNode }
             user.role = "USER";
         };
 
+        // localStorage.setItem("auth", JSON.stringify(user));
         setUser(user);
-        localStorage.setItem("auth", JSON.stringify(user));
         navigate("/");
     };
 
@@ -48,12 +48,12 @@ export default function UserProvider({ children }: { children: React.ReactNode }
     async function logoutHandler(navigateTo?: string) {
         try {
             await request("/users/logout", "GET", { accessToken: user.accessToken });
-            setIsDarckTheme(true);
         } catch (error) {
             errorMessageHandler(error);
         } finally {
             setUser({});
             localStorage.removeItem("auth");
+            setIsDarckTheme(true);
 
             if (navigateTo && typeof (navigateTo) === "string") {
                 navigate(navigateTo);
@@ -75,11 +75,19 @@ export default function UserProvider({ children }: { children: React.ReactNode }
         onUpdateCtxUser: updateUserCtx,
         isDarkTheme,
         async onChangeTheme() {
-            setIsDarckTheme((state) => !state);
-            updateUserCtx({
-                ...user,
-                theme: user.theme === "DARK" ? "WHITE" : "DARK"
-            });
+
+            if (user.accessToken) {
+                setIsDarckTheme((state) => !state);
+                updateUserCtx({
+                    ...user,
+                    theme: user.theme === "DARK" ? "WHITE" : "DARK"
+                });
+            };
+
+
+            if (!user.accessToken) {
+                setIsDarckTheme(true);
+            };
 
             try {
                 await request("/users/theme", "PATCH", { accessToken: user.accessToken }, { theme: user.theme === "DARK" ? "WHITE" : "DARK" });

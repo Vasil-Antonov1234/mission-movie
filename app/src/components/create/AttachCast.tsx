@@ -32,7 +32,6 @@ export default function AttachCast() {
     useEffect(() => {
         const controller = new AbortController();
 
-
         (async () => {
             try {
                 const response = await fetch(`${BASE_URL}/casts?where=movieId%3D%22${movieId}%22`, { signal: controller.signal });

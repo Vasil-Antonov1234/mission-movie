@@ -78,6 +78,7 @@ export default function MovieReview() {
     const navigate = useNavigate();
 
     useEffect(() => {
+        
         if (review?.likes) {
             setLikeCount(review.likes.length)
         };
@@ -186,7 +187,7 @@ export default function MovieReview() {
             return;
         };
 
-        console.log(review?.id)
+        // console.log(review?.id)
 
         try {
             await request(`/reviews/${reviewId}`, "DELETE", { accessToken: user.accessToken });

@@ -73,6 +73,7 @@ export default function useReduceState<T>(url: string, method: Method = "GET", c
         const controller = new AbortController();
 
         (async () => {
+
             options.signal = controller.signal
 
             try {
