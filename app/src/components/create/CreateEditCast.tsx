@@ -8,6 +8,7 @@ import UserContext from "../../contexts/UserContext";
 import { useNavigate, useParams } from "react-router";
 import { errorMessageHandler } from "../../utils/errorUtil";
 import usePageTitle from "../../hooks/usePageTitle";
+import theme from "../Theme.module.css";
 
 const initialValues = {
     firstName: "",
@@ -42,7 +43,7 @@ export default function CreateEditCast() {
     const [errors, setErrors] = useState<ValidateErrors>({});
     const [touched, setTouched] = useState<ValidateErrors>({});
     const { request } = useFetch();
-    const { user, onLogout } = useContext(UserContext);
+    const { user, onLogout, isDarkTheme } = useContext(UserContext);
     const navigate = useNavigate();
 
     usePageTitle("Actor Management")
@@ -111,12 +112,12 @@ export default function CreateEditCast() {
     const showImagePreview = data.imageUrl.trim() !== "" && isValidUrl(data.imageUrl);
 
     return (
-        <div className={styles.wrapper}>
+        <div className={`${styles.wrapper} ${!isDarkTheme ? theme["white-theme"] : ""}`}>
             <div className={styles.container}>
 
                 {/* ─── Page header ─── */}
-                <div className={styles.pageEyebrow}>Cast Management</div>
-                <h1 className={styles.pageTitle}>{actor ? `Edit` : "Add a new actor"}</h1>
+                <div className={`${styles.pageEyebrow} ${!isDarkTheme ? theme["pageEyebrow"] : ""}`}>Cast Management</div>
+                <h1 className={`${styles.pageTitle} ${!isDarkTheme ? theme["text"] : ""}`}>{actor ? `Edit` : "Add a new actor"}</h1>
                 <p className={styles.pageSubtitle}>
                     {castId ? "Change the details below to edit the actor in the collection." : "Fill in the details below to add an actor to the collection."}
                 </p>
@@ -124,7 +125,7 @@ export default function CreateEditCast() {
                 <form action={actionHandler} noValidate>
 
                     {/* ─── Card 1: Personal info ─── */}
-                    <div className={styles.card}>
+                    <div className={`${styles.card} ${!isDarkTheme ? theme["card"] : ""}`}>
                         <div className={styles.cardTitle}>Personal information</div>
 
                         <div className={styles.formGrid}>
@@ -132,13 +133,13 @@ export default function CreateEditCast() {
                             {/* First name */}
                             <div className={`${styles.field} ${styles.colSpan2}`}>
                                 <label className={styles.label} htmlFor="firstName">
-                                    First name <span className={styles.required}>*</span>
+                                    First name <span className={isDarkTheme ? styles.required : theme["required"]}>*</span>
                                 </label>
                                 <input
                                     id="firstName"
                                     {...formInputRegister("firstName")}
                                     type="text"
-                                    className={`${styles.input}${errors.firstName && touched.firstName ? ` ${styles["input--error"]}` : ""}`}
+                                    className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.firstName && touched.firstName ? ` ${styles["input--error"]}` : ""}`}
                                     placeholder="e.g. John"
                                     autoComplete="off"
                                     onBlur={validateHandler}
@@ -149,13 +150,13 @@ export default function CreateEditCast() {
                             {/* Last name */}
                             <div className={`${styles.field} ${styles.colSpan2}`}>
                                 <label className={styles.label} htmlFor="lastName">
-                                    Last name <span className={styles.required}>*</span>
+                                    Last name <span className={isDarkTheme ? styles.required : theme["required"]}>*</span>
                                 </label>
                                 <input
                                     id="lastName"
                                     {...formInputRegister("lastName")}
                                     type="text"
-                                    className={`${styles.input}${errors.lastName && touched.lastName ? ` ${styles["input--error"]}` : ""}`}
+                                    className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.lastName && touched.lastName ? ` ${styles["input--error"]}` : ""}`}
                                     placeholder="e.g. Doe"
                                     autoComplete="off"
                                     onBlur={validateHandler}
@@ -166,13 +167,13 @@ export default function CreateEditCast() {
                             {/* Birthday */}
                             <div className={styles.field}>
                                 <label className={styles.label} htmlFor="bornDate">
-                                    Birthday <span className={styles.required}>*</span>
+                                    Birthday <span className={isDarkTheme ? styles.required : theme["required"]}>*</span>
                                 </label>
                                 <input
                                     id="bornDate"
                                     {...formInputRegister("bornDate")}
                                     type="text"
-                                    className={`${styles.input}${errors.bornDate && touched.bornDate ? ` ${styles["input--error"]}` : ""}`}
+                                    className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.bornDate && touched.bornDate ? ` ${styles["input--error"]}` : ""}`}
                                     placeholder="e.g. November 28, 1982"
                                     onBlur={validateHandler}
                                 />
@@ -182,13 +183,13 @@ export default function CreateEditCast() {
                             {/* Place of born */}
                             <div className={styles.field}>
                                 <label className={styles.label} htmlFor="placeOfBorn">
-                                    Place of born <span className={styles.required}>*</span>
+                                    Place of born <span className={isDarkTheme ? styles.required : theme["required"]}>*</span>
                                 </label>
                                 <input
                                     id="placeOfBorn"
                                     {...formInputRegister("placeOfBorn")}
                                     type="text"
-                                    className={`${styles.input}${errors.placeOfBorn && touched.placeOfBorn ? ` ${styles["input--error"]}` : ""}`}
+                                    className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.placeOfBorn && touched.placeOfBorn ? ` ${styles["input--error"]}` : ""}`}
                                     placeholder="e.g. Los Angeles, USA"
                                     onBlur={validateHandler}
                                 />
@@ -198,7 +199,7 @@ export default function CreateEditCast() {
                     </div>
 
                     {/* ─── Card 2: Media ─── */}
-                    <div className={styles.card}>
+                    <div className={`${styles.card} ${!isDarkTheme ? theme["card"] : ""}`}>
                         <div className={styles.cardTitle}>Links</div>
 
                         <div className={styles.formGrid}>
@@ -206,20 +207,20 @@ export default function CreateEditCast() {
                             {/* Image URL */}
                             <div className={styles.field}>
                                 <label className={styles.label} htmlFor="imageUrl">
-                                    Image <span className={styles.required}>*</span>
+                                    Image <span className={isDarkTheme ? styles.required : theme["required"]}>*</span>
                                 </label>
                                 <input
                                     id="imageUrl"
                                     {...formInputRegister("imageUrl")}
                                     type="url"
-                                    className={`${styles.input}${errors.imageUrl && touched.imageUrl ? ` ${styles["input--error"]}` : ""}`}
+                                    className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.imageUrl && touched.imageUrl ? ` ${styles["input--error"]}` : ""}`}
                                     placeholder="https://…"
                                     onBlur={validateHandler}
                                 />
                                 {touched.imageUrl && <span className={styles.errorMsg}>{errors.imageUrl}</span>}
 
                                 {/* Live image preview */}
-                                <div className={styles.posterPreviewWrapper}>
+                                <div className={`${styles.posterPreviewWrapper} ${!isDarkTheme ? theme["posterPreviewWrapper"] : ""}`}>
                                     {showImagePreview ? (
                                         <img
                                             src={data.imageUrl}
@@ -246,7 +247,7 @@ export default function CreateEditCast() {
                                     id="imdbProfile"
                                     {...formInputRegister("imdbProfile")}
                                     type="url"
-                                    className={`${styles.input}${errors.imdbProfile && touched.imdbProfile ? ` ${styles["input--error"]}` : ""}`}
+                                    className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.imdbProfile && touched.imdbProfile ? ` ${styles["input--error"]}` : ""}`}
                                     placeholder="https://…"
                                     onBlur={validateHandler}
                                 />
@@ -260,7 +261,7 @@ export default function CreateEditCast() {
                                     id="wikipedia"
                                     {...formInputRegister("wikipedia")}
                                     type="url"
-                                    className={`${styles.input}${errors.wikipedia && touched.wikipedia ? ` ${styles["input--error"]}` : ""}`}
+                                    className={`${styles.input} ${!isDarkTheme ? theme["box"] : ""} ${errors.wikipedia && touched.wikipedia ? ` ${styles["input--error"]}` : ""}`}
                                     placeholder="https://…"
                                     onBlur={validateHandler}
                                 />
@@ -271,7 +272,7 @@ export default function CreateEditCast() {
                     </div>
 
                     {/* ─── Card 4: Aditional information ─── */}
-                    <div className={styles.card}>
+                    <div className={`${styles.card} ${!isDarkTheme ? theme["card"] : ""}`}>
                         <div className={styles.cardTitle}>Additional information</div>
 
                         {/* Biography */}
@@ -282,7 +283,7 @@ export default function CreateEditCast() {
                             <textarea
                                 id="biography"
                                 {...formInputRegister("biography")}
-                                className={`${styles.textarea}${errors.biography && touched.biography ? ` ${styles["input--error"]}` : ""}`}
+                                className={`${styles.textarea} ${!isDarkTheme ? theme["box"] : ""} ${errors.biography && touched.biography ? ` ${styles["input--error"]}` : ""}`}
                                 placeholder="Write a short biography..."
                                 rows={5}
                                 onBlur={validateHandler}
@@ -304,7 +305,7 @@ export default function CreateEditCast() {
                             <textarea
                                 id="awards"
                                 {...formInputRegister("awards")}
-                                className={`${styles.textarea}${errors.awards && touched.awards ? ` ${styles["input--error"]}` : ""}`}
+                                className={`${styles.textarea} ${!isDarkTheme ? theme["box"] : ""} ${errors.awards && touched.awards ? ` ${styles["input--error"]}` : ""}`}
                                 placeholder="Example: Golden Globes - Best Actor 2024..."
                                 rows={5}
                                 onBlur={validateHandler}
@@ -317,7 +318,7 @@ export default function CreateEditCast() {
                     <div className={styles.actions}>
                         <button
                             type="button"
-                            className={styles.btnSecondary}
+                            className={isDarkTheme ? styles.btnSecondary : theme["btnSecondary"]}
                             onClick={handleReset}
                         >
                             Reset
