@@ -1,5 +1,6 @@
 import { useContext, useState } from "react"
 import styles from "./CreateEditMovie.module.css"
+import theme from "../Theme.module.css";
 import useForm from "../../hooks/useForm"
 import useFetch from "../../hooks/useFetch"
 import type { ReviewFormData, ValidateErrors } from "../../types/types"
@@ -65,7 +66,7 @@ export default function CreateReview() {
     const movieId = useParams().movieId;
     const reviewId = useParams().reviewId;
 
-    const { user, onLogout, isAuthenticated } = useContext(UserContext);
+    const { user, onLogout, isAuthenticated, isDarkTheme } = useContext(UserContext);
     const { data: movies, request } = useFetch("/movies/exclude/reviewed", initialStateMovies, { accessToken: user.accessToken });
     const { data, formInputRegister, setData } = useForm<ReviewFormData>(initialValues, undefined, undefined, reviewId);
     const [errors, setErrors] = useState<ValidateErrors>({});
@@ -133,26 +134,26 @@ export default function CreateReview() {
     }
 
     return (
-        <div className={styles.wrapper}>
+        <div className={`${styles.wrapper} ${!isDarkTheme ? theme["white-theme"] : ""}`}>
             <div className={styles.container}>
 
                 {/* ─── Page header ─── */}
-                <div className={styles.pageEyebrow}>Reviews</div>
-                <h1 className={styles.pageTitle}>Write your review</h1>
+                <div className={`${styles.pageEyebrow} ${!isDarkTheme ? theme["pageEyebrow"] : ""}`}>Reviews</div>
+                <h1 className={`${styles.pageTitle} ${!isDarkTheme ? theme["text"] : ""}`}>Write your review</h1>
                 <p className={styles.pageSubtitle}>
                     Select a movie and share your opinion about it.
                 </p>
 
                 <form action={actionHandler} noValidate>
 
-                    <div className={styles.card}>
+                    <div className={`${styles.card} ${!isDarkTheme ? theme["card"] : ""}`}>
                         <label className={`${styles.label} ${styles.wrapp}`} htmlFor="movieId">
                         </label>
                         <select
                             {...formInputRegister("movieId")}
                             id="movieId"
                             onBlur={validateHandler}
-                            className={`${styles.input} ${errors.movieId && !movieId ? `${styles["input--error"]}` : ""}`}>
+                            className={`${styles.input} ${!isDarkTheme ? theme["select"] : ""} ${errors.movieId && !movieId ? `${styles["input--error"]}` : ""}`}>
                             {movieId ? <option value={movieId}>{currentMovie?.title}</option> : reviewId ? <option value={data.movieId}>{currentMovie?.title}</option> : <option value="">----Select a movie----</option>}
                             {movieId || reviewId ? "" : movies?.map((x) => <option key={x.id} value={x.id}>{x.title}</option>)}
                         </select>
@@ -160,13 +161,13 @@ export default function CreateReview() {
                     </div>
 
                     {/* Media */}
-                    <div className={styles.card}>
+                    <div className={`${styles.card} ${!isDarkTheme ? theme["card"] : ""}`}>
 
                         {/* Image URL */}
                         <div className={styles.movieField}>
 
                             {/* Live image preview */}
-                            <div className={`${styles.posterMovieWrapper} ${styles.posterMovieWrapperBig} ${data.movieId ? "" : styles.posterPreviewIconBig}`}>
+                            <div className={`${styles.posterMovieWrapper} ${!isDarkTheme ? theme["posterPreviewWrapper"] : ""} ${styles.posterMovieWrapperBig} ${data.movieId ? "" : styles.posterPreviewIconBig}`}>
                                 {data.movieId ?
                                     <img
                                         src={reviewId ? currentMovie?.poster : movies?.find((x) => x.id === Number(data.movieId))?.poster}
@@ -192,7 +193,7 @@ export default function CreateReview() {
 
 
                     {/* Review */}
-                    <div className={styles.card}>
+                    <div className={`${styles.card} ${!isDarkTheme ? theme["card"] : ""}`}>
                         <div className={styles.field}>
                             <label className={styles.label} htmlFor="content">
                                 Your review
@@ -200,7 +201,7 @@ export default function CreateReview() {
                             <textarea
                                 {...formInputRegister("content")}
                                 id="content"
-                                className={`${styles.textarea} ${errors.content && touched.content ? `${styles["input--error"]}` : ""}`}
+                                className={`${styles.textarea} ${!isDarkTheme ? theme["box"] : ""} ${errors.content && touched.content ? `${styles["input--error"]}` : ""}`}
                                 placeholder="Write here..."
                                 rows={5}
                                 onBlur={validateHandler}
@@ -296,7 +297,7 @@ export default function CreateReview() {
                     <div className={styles.actions}>
                         <button
                             type="button"
-                            className={styles.btnSecondary}
+                            className={isDarkTheme ? styles.btnSecondary : theme["btnSecondary"]}
                             onClick={onReset}
                         >
                             Reset
