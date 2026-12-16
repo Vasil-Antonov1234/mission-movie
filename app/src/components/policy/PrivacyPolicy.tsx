@@ -1,6 +1,9 @@
 import { useNavigate } from "react-router";
 import styles from "./Legal.module.css";
 import usePageTitle from "../../hooks/usePageTitle";
+import theme from "../Theme.module.css";
+import { useContext } from "react";
+import userContext from "../../contexts/UserContext";
 
 const SECTIONS = [
   {
@@ -105,28 +108,29 @@ const SECTIONS = [
 
 export default function PrivacyPolicy() {
   const navigate = useNavigate();
-  usePageTitle("Privacy policy")
+  usePageTitle("Privacy policy");
+  const { isDarkTheme} = useContext(userContext);
 
   return (
-    <div className={styles.wrapper}>
+    <div className={`${styles.wrapper} ${!isDarkTheme ? theme["white-theme"] : ""}`}>
       <div className={styles.container}>
 
         {/* ─── Header ─── */}
         <div className={styles.header}>
-          <div className={styles.eyebrow}>Legal</div>
-          <h1 className={styles.title}>Privacy Policy</h1>
+          <div className={`${styles.eyebrow} ${!isDarkTheme ? theme["pageEyebrow"] : ""}`}>Legal</div>
+          <h1 className={`${styles.title} ${!isDarkTheme ? theme["text"] : ""}`}>Privacy Policy</h1>
           <p className={styles.meta}>
             Last updated: <span className={styles.metaAccent}>September 1, 2026</span>
           </p>
         </div>
 
         {/* ─── Table of contents ─── */}
-        <div className={styles.toc}>
+        <div className={`${styles.toc} ${!isDarkTheme ? theme["sidebarCard"] : ""}`}>
           <div className={styles.tocTitle}>Contents</div>
           <ol className={styles.tocList}>
             {SECTIONS.map((s, i) => (
               <li key={s.id} className={styles.tocItem}>
-                <a href={`#${s.id}`} className={styles.tocLink}>
+                <a href={`#${s.id}`} className={`${styles.tocLink} ${!isDarkTheme ? theme["detail-genre-tag"] : ""}`}>
                   <span className={styles.tocNumber}>{i + 1}.</span>
                   {s.title}
                 </a>
@@ -140,15 +144,15 @@ export default function PrivacyPolicy() {
           {SECTIONS.map((section, i) => (
             <div key={section.id} className={styles.section}>
               <span id={section.id} className={styles.sectionAnchor} />
-              <div className={styles.sectionNumber}>§{i + 1}</div>
-              <h2 className={styles.sectionTitle}>{section.title}</h2>
+              <div className={`${styles.sectionNumber} ${!isDarkTheme ? theme["score-card-value--gold"] : ""}`}>§{i + 1}</div>
+              <h2 className={`${styles.sectionTitle} ${!isDarkTheme ? theme["text"] : ""}`}>{section.title}</h2>
               {section.content.map((paragraph, j) => (
-                <p key={j} className={styles.sectionText}>{paragraph}</p>
+                <p key={j} className={`${styles.sectionText} ${!isDarkTheme ? theme["text-gray"] : ""}`}>{paragraph}</p>
               ))}
               {section.list && (
                 <ul className={styles.sectionList}>
                   {section.list.map((item) => (
-                    <li key={item} className={styles.sectionListItem}>{item}</li>
+                    <li key={item} className={`${styles.sectionListItem} ${!isDarkTheme ? theme["text-gray"] : ""}`}>{item}</li>
                   ))}
                 </ul>
               )}
@@ -157,14 +161,14 @@ export default function PrivacyPolicy() {
         </div>
 
         {/* ─── Contact card ─── */}
-        <div className={styles.contactCard}>
-          <p className={styles.contactText}>
+        <div className={`${styles.contactCard} ${!isDarkTheme ? theme["sidebarCard"] : ""}`}>
+          <p className={`${styles.contactText} ${!isDarkTheme ? theme["text-gray"] : ""}`}>
             Privacy concerns?{" "}
-            <a href="mailto:privacy@reelist.com" className={styles.contactEmail}>
+            <a href="mailto:privacy@reelist.com" className={`${styles.contactEmail} ${!isDarkTheme ? theme["link"] : ""}`}>
               privacy@reelist.com
             </a>
           </p>
-          <button className={styles.backBtn} onClick={() => navigate(-1)}>
+          <button className={isDarkTheme ? styles.backBtn : theme["backBtn"]} onClick={() => navigate(-1)}>
             ← Go back
           </button>
         </div>

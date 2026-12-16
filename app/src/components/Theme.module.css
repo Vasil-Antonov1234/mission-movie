@@ -666,3 +666,26 @@ div .techTag {
     color: rgb(99, 10, 10);
     border-color: rgb(99, 10, 10);
 }
+
+div .link {
+    color: #0756ff;
+}
+
+div .link:hover {
+    color: #6e99f5;
+}
+
+.backBtn {
+  background: transparent;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  padding: 9px 20px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #2a2a2a;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.backBtn:hover { border-color: #777; color: #777; }

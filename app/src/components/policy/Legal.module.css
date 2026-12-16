@@ -73,8 +73,6 @@
   gap: 6px;
 }
 
-.tocItem { }
-
 .tocLink {
   font-size: 13px;
   color: #7a7068;
@@ -101,8 +99,6 @@
   flex-direction: column;
   gap: 44px;
 }
-
-.section { }
 
 .sectionAnchor {
   display: block;
