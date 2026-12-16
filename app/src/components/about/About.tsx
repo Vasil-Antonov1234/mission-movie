@@ -1,6 +1,9 @@
 import { useNavigate } from "react-router";
 import styles from "./About.module.css";
 import usePageTitle from "../../hooks/usePageTitle";
+import theme from "../Theme.module.css";
+import { useContext } from "react";
+import UserContext from "../../contexts/UserContext";
 
 // ─── DATA ─────────────────────────────────────────────────────────────────────
 
@@ -45,20 +48,21 @@ const TECH = [
 // ─── COMPONENT ────────────────────────────────────────────────────────────────
 
 export default function About() {
+    const { isDarkTheme } = useContext(UserContext);
     const navigate = useNavigate()
     usePageTitle("About us")
 
     return (
-        <div className={styles.wrapper}>
+        <div className={`${styles.wrapper} ${!isDarkTheme ? theme["white-theme"] : ""}`}>
 
             {/* ─── HERO ─── */}
             <section className={styles.hero}>
                 <div className={styles.heroBgBlur} />
-                <div className={styles.heroEyebrow}>About Mission Movie</div>
-                <div className={styles.heroLogo}>
+                <div className={`${styles.heroEyebrow} ${!isDarkTheme ? theme["pageEyebrow"] : ""}`}>About Mission Movie</div>
+                <div className={`${styles.heroLogo} ${!isDarkTheme ? theme["detail-tagline"] : ""}`}>
                     Mission<span className={styles.heroLogoAccent}>Movie</span>
                 </div>
-                <p className={styles.heroTagline}>
+                <p className={`${styles.heroTagline} ${!isDarkTheme ? theme["text"] : ""}`}>
                     "Cinema is a mirror by which we often see ourselves."
                 </p>
                 <p className={styles.heroDescription}>
@@ -71,7 +75,7 @@ export default function About() {
                     <button className={styles.btnPrimary} onClick={() => navigate("/register")}>
                         Join for free
                     </button>
-                    <button className={styles.btnSecondary} onClick={() => navigate("/movies/catalog")}>
+                    <button className={isDarkTheme ? styles.btnSecondary : theme["btnSecondary"]} onClick={() => navigate("/movies/catalog")}>
                         Browse films
                     </button>
                 </div>
@@ -87,7 +91,7 @@ export default function About() {
                         { value: "3.2K+", label: "Lists" },
                     ].map((s) => (
                         <div key={s.label} className={styles.statItem}>
-                            <div className={styles.statValue}>{s.value}</div>
+                            <div className={`${styles.statValue} ${!isDarkTheme ? theme["moreReviewTitle"] : ""}`}>{s.value}</div>
                             <div className={styles.statLabel}>{s.label}</div>
                         </div>
                     ))}
@@ -99,8 +103,8 @@ export default function About() {
 
                 {/* Our story */}
                 <section className={styles.section}>
-                    <div className={styles.sectionEyebrow}>Our story</div>
-                    <h2 className={styles.sectionTitle}>Why we built Mission Movie</h2>
+                    <div className={`${styles.sectionEyebrow} ${!isDarkTheme ? theme["pageEyebrow"] : ""}`}>Our story</div>
+                    <h2 className={`${styles.sectionTitle} ${!isDarkTheme ? theme["text"] : ""}`}>Why we built Mission Movie</h2>
                     <p className={styles.sectionText}>
                         Mission Movie started from a simple frustration — existing film platforms
                         felt either too cluttered with noise, or too bare to be useful. We
@@ -120,13 +124,13 @@ export default function About() {
 
                 {/* Features */}
                 <section className={styles.section}>
-                    <div className={styles.sectionEyebrow}>What we offer</div>
-                    <h2 className={styles.sectionTitle}>Everything a cinephile needs</h2>
+                    <div className={`${styles.sectionEyebrow} ${!isDarkTheme ? theme["pageEyebrow"] : ""}`}>What we offer</div>
+                    <h2 className={`${styles.sectionTitle} ${!isDarkTheme ? theme["text"] : ""}`}>Everything a cinephile needs</h2>
                     <div className={styles.featuresGrid}>
                         {FEATURES.map((f) => (
-                            <div key={f.title} className={styles.featureCard}>
+                            <div key={f.title} className={`${styles.featureCard} ${!isDarkTheme ? theme["sidebarCard"] : ""}`}>
                                 <span className={styles.featureIcon}>{f.icon}</span>
-                                <div className={styles.featureTitle}>{f.title}</div>
+                                <div className={`${styles.featureTitle} ${!isDarkTheme ? theme["text"] : ""}`}>{f.title}</div>
                                 <p className={styles.featureText}>{f.text}</p>
                             </div>
                         ))}
@@ -137,16 +141,16 @@ export default function About() {
 
                 {/* Manifesto */}
                 <section className={styles.section}>
-                    <div className={styles.sectionEyebrow}>Our philosophy</div>
-                    <h2 className={styles.sectionTitle}>What we believe</h2>
-                    <div className={styles.manifestoCard}>
-                        <p className={styles.manifestoText}>
+                    <div className={`${styles.sectionEyebrow} ${!isDarkTheme ? theme["pageEyebrow"] : ""}`}>Our philosophy</div>
+                    <h2 className={`${styles.sectionTitle} ${!isDarkTheme ? theme["text"] : ""}`}>What we believe</h2>
+                    <div className={`${styles.manifestoCard} ${!isDarkTheme ? theme["sidebarCard"] : ""}`}>
+                        <p className={`${styles.manifestoText} ${!isDarkTheme ? theme["reviewBody"] : ""}`}>
                             We believe cinema is one of the most powerful art forms humans
                             have ever created. A great film can make you feel less alone,
                             show you a life you'll never live, or change the way you see
                             your own.
                         </p>
-                        <p className={styles.manifestoText}>
+                        <p className={`${styles.manifestoText} ${!isDarkTheme ? theme["reviewBody"] : ""}`}>
                             We believe every film deserves a thoughtful audience, and every
                             thoughtful audience deserves a place to be heard. Mission Movie is
                             that place — free of algorithms that flatten taste, and free of
@@ -159,8 +163,8 @@ export default function About() {
 
                 {/* Built with */}
                 <section className={styles.section}>
-                    <div className={styles.sectionEyebrow}>Under the hood</div>
-                    <h2 className={styles.sectionTitle}>Built with</h2>
+                    <div className={`${styles.sectionEyebrow} ${!isDarkTheme ? theme["pageEyebrow"] : ""}`}>Under the hood</div>
+                    <h2 className={`${styles.sectionTitle} ${!isDarkTheme ? theme["text"] : ""}`}>Built with</h2>
                     <p className={styles.sectionText}>
                         Mission Movie is a full-stack web application built as a student project,
                         with a focus on clean architecture, real-world authentication, and
@@ -168,15 +172,15 @@ export default function About() {
                     </p>
                     <div className={styles.techList}>
                         {TECH.map((t) => (
-                            <span key={t} className={styles.techTag}>{t}</span>
+                            <span key={t} className={`${styles.techTag} ${!isDarkTheme ? theme["techTag"] : ""}`}>{t}</span>
                         ))}
                     </div>
                 </section>
             </div>
 
             {/* ─── CTA BAND ─── */}
-            <div className={styles.ctaBand}>
-                <h2 className={styles.ctaTitle}>Ready to start tracking?</h2>
+            <div className={`${styles.ctaBand} ${!isDarkTheme ? theme["score-card"] : ""}`}>
+                <h2 className={`${styles.ctaTitle} ${!isDarkTheme ? theme["text"] : ""}`}>Ready to start tracking?</h2>
                 <p className={styles.ctaText}>
                     Join numbers of cinephiles already on Mission Movie. Free forever.
                 </p>
