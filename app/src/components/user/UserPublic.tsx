@@ -3,12 +3,14 @@ import useFetch from "../../hooks/useFetch";
 import { convertDate } from "../../utils/convertDate";
 import { getInitials } from "../../utils/getInitials";
 import styles from "./UserProfile.module.css";
+import theme from "../Theme.module.css";
 import type { Movie, User } from "../../types/types";
 import StarRating from "../comments/StarRating";
 import { calculateReviewTotalScore } from "../../utils/calculateReviewTotalScore";
 import usePageTitle from "../../hooks/usePageTitle";
-import { Activity } from "react";
+import { Activity, useContext } from "react";
 import Loading from "../loading/Loading";
+import UserContext from "../../contexts/UserContext";
 
 const initialState: User = {
     id: 0,
@@ -35,21 +37,22 @@ export default function UserPublic() {
     const { data: user, isPending } = useFetch(`/users/profile/${userId}/public`, initialState);
     const { data: addedMovies } = useFetch<Movie[]>(`/users/added/movies/${userId}`, []);
     const { data: writtenReviews } = useFetch<AddedReview[]>(`/users/added/reviews/${userId}`, []);
+    const { isDarkTheme } = useContext(UserContext);
     usePageTitle("Public Profile")
 
     const avatar = user?.avatarUrl ? user.avatarUrl : "";
 
     return (
-        <div className={styles.wrapper}>
+        <div className={`${styles.wrapper} ${!isDarkTheme ? theme["white-theme"] : ""}`}>
             <Loading isPending={isPending} />
             <div className={styles.container}>
 
                 {/* ─── Page header ─── */}
-                <div className={styles.pageEyebrow}>Account</div>
-                <h1 className={styles.pageTitle}>Profile</h1>
+                <div className={`${styles.pageEyebrow} ${!isDarkTheme ? theme["pageEyebrow"] : ""}`}>Account</div>
+                <h1 className={`${styles.pageTitle} ${!isDarkTheme ? theme["text"] : ""}`}>Profile</h1>
 
                 {/* ─── Profile summary card ─── */}
-                <div className={styles.profileCard}>
+                <div className={`${styles.profileCard} ${!isDarkTheme ? theme["movieCard"] : ""}`}>
                     <Activity mode={avatar ? "hidden" : "visible"}>
                         <div className={styles.avatarWrapper}>
                             <div className={styles.avatarFallback}>
@@ -66,7 +69,7 @@ export default function UserPublic() {
                     </Activity>
 
                     <div className={styles.profileInfo}>
-                        <div className={styles.profileName}>
+                        <div className={`${styles.profileName} ${!isDarkTheme ? theme["text"] : ""}`}>
                             {user?.firstName} {user?.lastName}
                         </div>
                         <div className={styles.profileEmail}>{user?.email}</div>
@@ -86,14 +89,14 @@ export default function UserPublic() {
                         <section>
 
                             {/* Added movies */}
-                            <section className={`${styles.sidebarCard} ${styles["additional-info-card"]}`}>
+                            <section className={`${styles.sidebarCard} ${styles["additional-info-card"]} ${!isDarkTheme ? theme["movieCard"] : ""}`}>
                                 <div className={styles.sidebarCardTitle}>Added movies</div>
                                 <div className={styles.infoList}>
                                     <div className={styles.infoItem}>
                                         {addedMovies?.map((x) =>
                                             <p className={styles["written-reviews-container"]} key={x.id}>
                                                 <div className={styles["favourites-wrapper"]}>
-                                                    <Link className={styles["watchlist-title"]} to={`/movies/${x.id}/details`}>{x.title}</Link>
+                                                    <Link className={`${styles["watchlist-title"]} ${!isDarkTheme ? theme["detail-genre-tag"] : ""}`} to={`/movies/${x.id}/details`}>{x.title}</Link>
                                                     <p className={styles["created-at"]}>{convertDate(x.createdAt)}</p>
                                                 </div>
                                             </p>)}
@@ -102,14 +105,14 @@ export default function UserPublic() {
                             </section>
 
                             {/* Written reviews */}
-                            <section className={`${styles.sidebarCard} ${styles["additional-info-card"]}`}>
+                            <section className={`${styles.sidebarCard} ${styles["additional-info-card"]} ${!isDarkTheme ? theme["movieCard"] : ""}`}>
                                 <div className={styles.sidebarCardTitle}>Written reviews</div>
                                 <div className={styles.infoList}>
                                     <div className={styles.infoItem}>
                                         {writtenReviews?.map((x) =>
                                             <p className={styles["written-reviews-container"]} key={x.id}>
                                                 <div className={styles["favourites-wrapper"]}>
-                                                    <Link className={styles["watchlist-title"]} to={`/review/${x.id}`}>{x.movie.title}</Link>
+                                                    <Link className={`${styles["watchlist-title"]} ${!isDarkTheme ? theme["detail-genre-tag"] : ""}`} to={`/review/${x.id}`}>{x.movie.title}</Link>
                                                     <StarRating rating={calculateReviewTotalScore(x.cinematographyScore, x.directorScore, x.performanceScore, x.screenplayScore)} />
                                                 </div>
                                                 <p className={styles["created-at"]}>{convertDate(x.createdAt)}</p>
