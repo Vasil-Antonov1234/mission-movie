@@ -676,16 +676,29 @@ div .link:hover {
 }
 
 .backBtn {
-  background: transparent;
-  border: 1px solid #2a2a2a;
-  border-radius: 8px;
-  padding: 9px 20px;
-  font-size: 13px;
-  font-family: inherit;
-  color: #2a2a2a;
-  cursor: pointer;
-  transition: border-color 0.2s, color 0.2s;
-  white-space: nowrap;
-  flex-shrink: 0;
+    background: transparent;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 9px 20px;
+    font-size: 13px;
+    font-family: inherit;
+    color: #2a2a2a;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
-.backBtn:hover { border-color: #777; color: #777; }
+
+.backBtn:hover {
+    border-color: #777;
+    color: #777;
+}
+
+div .errorCode {
+    color: #e8e2d9;
+}
+
+div .suggestionLink {
+    background-color: #e8e2d9;
+    color: #444;
+}
