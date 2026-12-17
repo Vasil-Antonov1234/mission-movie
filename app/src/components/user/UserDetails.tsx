@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from "react-router"
 import useFetch from "../../hooks/useFetch"
 import { getInitials } from "../../utils/getInitials"
-import styles from "./UserProfile.module.css"
+import styles from "./UserProfile.module.css";
 import { Activity, useContext, useState } from "react";
 import UserContext from "../../contexts/UserContext";
 import type { User } from "../../types/types";
@@ -10,6 +10,7 @@ import { toast } from "react-toastify";
 import { errorMessageHandler } from "../../utils/errorUtil";
 import ConfirmModal from "../trailer-modal/ConfirmModal";
 import Loading from "../loading/Loading";
+import theme from "../Theme.module.css";
 
 const initialState: User = {
     id: 0,
@@ -27,7 +28,7 @@ const initialMovieCount = { count: "0" };
 
 export default function UserDetails() {
     const userId = useParams().userId;
-    const { user } = useContext(UserContext);
+    const { user, isDarkTheme } = useContext(UserContext);
     const { data, request, isPending } = useFetch(`/users/${userId}`, initialState, { accessToken: user.accessToken });
     const { data: addedFilmsCount } = useFetch(`/users/added-films-count/${userId}`, initialMovieCount);
     const { data: writtenReviews } = useFetch(`/reviews/${userId}/count`, [], { accessToken: user.accessToken });
@@ -50,7 +51,7 @@ export default function UserDetails() {
     };
 
     return (
-        <div className={styles.wrapper}>
+        <div className={`${styles.wrapper} ${!isDarkTheme ? theme["white-theme"] : ""}`}>
             <Loading isPending={isPending} />
             <Activity mode={showConfirm ? "visible" : "hidden"}>
                 <ConfirmModal
@@ -62,14 +63,14 @@ export default function UserDetails() {
             <div className={styles.container}>
 
                 {/* ─── Page header ─── */}
-                <div className={styles.pageEyebrow}>Account</div>
-                <h1 className={styles.pageTitle}>Profile</h1>
+                <div className={`${styles.pageEyebrow} ${!isDarkTheme ? theme["pageEyebrow"] : ""}`}>Account</div>
+                <h1 className={`${styles.pageTitle} ${!isDarkTheme ? theme["text"] : ""}`}>Profile</h1>
 
                 {/* ─── Profile summary card ─── */}
-                <div className={styles.profileCard}>
+                <div className={`${styles.profileCard} ${!isDarkTheme ? theme["movieCard"] : ""}`}>
                     <Activity mode={avatar ? "hidden" : "visible"}>
                         <div className={styles.avatarWrapper}>
-                            <div className={styles.avatarFallback}>
+                            <div className={`${styles.avatarFallback} ${!isDarkTheme ? theme["avatarFallback"] : ""}`}>
                                 {getInitials(data?.firstName, data?.lastName)}
                             </div>
                         </div>
@@ -83,7 +84,7 @@ export default function UserDetails() {
                     </Activity>
 
                     <div className={styles.profileInfo}>
-                        <div className={styles.profileName}>
+                        <div className={`${styles.profileName} ${!isDarkTheme ? theme["text"] : ""}`}>
                             {`${data?.firstName} ${data?.lastName}`}
                         </div>
                         <div className={styles.profileEmail}>{data?.email}</div>
@@ -105,11 +106,11 @@ export default function UserDetails() {
                     <div>
 
                         {/* ── Profile info card ── */}
-                        <div className={styles.card}>
+                        <div className={`${styles.card} ${!isDarkTheme ? theme["movieCard"] : ""}`}>
                             <div className={styles.cardHeader}>
                                 <div>
                                     <div className={styles.cardEyebrow}>Personal</div>
-                                    <div className={styles.cardTitle}>Profile Information</div>
+                                    <div className={`${styles.cardTitle} ${!isDarkTheme ? theme["text"] : ""}`}>Profile Information</div>
                                 </div>
                             </div>
 
@@ -136,12 +137,12 @@ export default function UserDetails() {
                         </div>
 
                         <div className={styles.statsRow}>
-                            <div className={styles.statCard}>
-                                <div className={styles.statValue}>{addedFilmsCount?.count}</div>
+                            <div className={`${styles.statCard} ${!isDarkTheme ? theme["box"] : ""}`}>
+                                <div className={`${styles.statValue} ${!isDarkTheme ? theme["pageEyebrow"] : ""}`}>{addedFilmsCount?.count}</div>
                                 <div className={styles.statLabel}>Films added</div>
                             </div>
-                            <div className={styles.statCard}>
-                                <div className={styles.statValue}>{writtenReviews}</div>
+                            <div className={`${styles.statCard} ${!isDarkTheme ? theme["box"] : ""}`}>
+                                <div className={`${styles.statValue} ${!isDarkTheme ? theme["pageEyebrow"] : ""}`}>{writtenReviews}</div>
                                 <div className={styles.statLabel}>Written reviews</div>
                             </div>
                         </div>
@@ -152,16 +153,16 @@ export default function UserDetails() {
                     <aside>
 
                         {/* Account info */}
-                        <div className={styles.sidebarCard}>
-                            <div className={styles.sidebarCardTitle}>Account Details</div>
+                        <div className={`${styles.sidebarCard} ${!isDarkTheme ? theme["box"] : ""}`}>
+                            <div className={`${styles.sidebarCardTitle} ${!isDarkTheme ? theme["text"] : ""}`}>Account Details</div>
                             <div className={styles.infoList}>
                                 <div className={styles.infoItem}>
                                     <span className={styles.infoLabel}>Member since</span>
-                                    <span className={styles.infoValue}>{convertDate(data?.createdAt)}</span>
+                                    <span className={`${styles.infoValue} ${!isDarkTheme ? theme["text"] : ""}`}>{convertDate(data?.createdAt)}</span>
                                 </div>
                                 <div className={styles.infoItem}>
                                     <span className={styles.infoLabel}>Sign-in method</span>
-                                    <span className={styles.infoValue}>
+                                    <span className={`${styles.infoValue} ${!isDarkTheme ? theme["text"] : ""}`}>
                                         {data?.isGoogleUser ? "Google OAuth" : "Email & password"}
                                     </span>
                                 </div>
@@ -169,12 +170,12 @@ export default function UserDetails() {
                         </div>
 
                         {/* Danger zone */}
-                        <div className={styles.dangerCard}>
-                            <div className={styles.dangerTitle}>Danger Zone</div>
-                            <p className={styles.dangerText}>
+                        <div className={`${styles.dangerCard} ${!isDarkTheme ? theme["dangerCard"] : ""}`}>
+                            <div className={`${styles.dangerTitle} ${!isDarkTheme ? theme["text-inverse"] : ""}`}>Danger Zone</div>
+                            <p className={`${styles.dangerText} ${!isDarkTheme ? theme["text-inverse"] : ""}`}>
                                 {`Permanently delete the account with email: ${data?.email} and all associated data. This action cannot be undone.`}
                             </p>
-                            <button className={styles.btnDanger} onClick={() => setShowConfirm(true)} >
+                            <button className={`${styles.btnDanger} ${!isDarkTheme ? theme["btnDanger"] : ""}`} onClick={() => setShowConfirm(true)} >
                                 Delete account
                             </button>
                         </div>
